@@ -83,3 +83,21 @@ insmod 时内核的 `apply_relocate_add` 会对这些位置做"读-改-写立即
 ## 相关字符串（`.rodata`）
 
 `Head check failed: …`、`data invalid: …`、`key=%#06x x=… trigger=…`、`Event trigger mode: poll`、`Using AYANEO Controller (vid:pid=%04x:%04x)`、`Input mode changed from:%d to: %d`、`Set irq rate to %d for input mode %d`、`Screen is off/on`、`suspend/resume with input mode %d`、`dpad(1)`/`xpad(0)`/`kbm(2)`。
+
+## 息屏/亮屏：整个手柄 MCU 断电再上电（2026-12-17 补充）
+
+息屏时驱动不只是注销输入设备，而是**切断手柄 MCU 的电源**。证据在 `tc_mcu_joystick.disasm.txt`：
+
+- **息屏** `mcu_joystick_suspend`（0x161c）：设 suspended 标志（`[x0,#0xf8]=1`）→ `disable_irq_sync` → `cancel_delayed_work_sync`（停掉 250Hz 轮询）→ `msleep(10)` → `ff_deinit` → 按当前模式调用 `xpad/dpad/kbm_deinit` → 0x16b8–0x16bc **`mcu_joystick_power(dev, 0)`**。
+- **`mcu_joystick_power`（0x16e8）关电分支**（0x178c 起）：`pinctrl_select_state(suspend)` → 控制 GPIO（`[x19,#0x20]`）输出 0 → en-gpio（`#0x30`）置 0 → 等 2–3ms → power-gpio（`#0x2c`）置 0 → 两路 `regulator_disable`（`#0x18`、`#0x10`）。
+- **上电分支**：两路 `regulator_enable` → power-gpio=1 → 等 2–3ms → en-gpio=1 → 等 50ms → `pinctrl_select_state(active)` → 控制 GPIO 设为输入 → **`msleep(600)` 等 MCU 启动**（0x1780）。
+- **亮屏** `mcu_joystick_power_work_handler`（0x1020）：`power(dev, 1)`（0x10f0）→ `input_init` → 经 SPI 写入配置寄存器 0x8080/0x8082（MCU 断电后丢失了状态，必须重新配置）→ `ff_init` → `irq_rate` → `enable_irq` → `queue_delayed_work_on`（恢复轮询）。
+- 实测佐证：从 `Screen is on` 到 `input: AYANEO Controller` 恒为约 0.66s（2026-12-17 8523.93→8524.59、8526.20→8526.86），等于上电各步延时之和（约 0.65s）加上初始化耗时。
+
+推断的设计考量（推测，未经厂商确认）：省电（250Hz SPI 轮询会让 SoC 无法深度休眠，断电后手柄零功耗）；防止放在包里时误触唤醒或输入（另有 `Screen is off, ignore irq` 保护）；挂在 DRM panel 事件上，是因为 Android 息屏后不会立刻进入系统休眠，面板事件是最早、最可靠的信号（和高通平台触摸屏驱动的做法一致，模块依赖 `panel_event_notifier`）；MCU 断电会丢失状态，所以亮屏时直接重走完整的初始化流程。
+
+由此解释了两个现象：
+1. **新加载的驱动要等一次亮屏才会初始化**：probe 只注册面板通知，上电和初始化只在 `power_work_handler` 里做，而它由亮屏事件触发。这就是 `kmods/tc_mcu_joystick/hooks.sh` 每次换模块后要灭屏再亮屏的原因。
+2. **息屏时 `getevent` 看不到 `AYANEO Controller` 是正常的**。
+
+待查（与幽灵键相关）：docs/03 记录的第一次幽灵帧，出现在亮屏重新注册后 0.6s，也就是 MCU 刚上电启动完成后的头几次 SPI 读。值得用现有日志统计 `Head check failed` / `data invalid` 在亮屏后头几秒的密度：如果明显偏高，说明错位与 MCU 启动时序有关，而不仅仅是随机的 SPI 噪声。
