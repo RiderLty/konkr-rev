@@ -4,7 +4,7 @@ S=${KONKR_T_SPI:-/sys/bus/spi/devices/spi0.0}   # KONKR_T_SPI 只在 CI 模拟�
 
 kmod_pre_unload() {
   # 记住当前输入模式（0=xpad 1=dpad 2=kbm），换完模块后恢复；读不到就按原厂默认 dpad(1)
-  KMOD_SAVED_MODE=$(sed -n 's/.*(\([0-9]\)).*/\1/p' $S/mcu_input_mode 2>/dev/null)
+  KMOD_SAVED_MODE=$(sed -n 's/.*(\([0-9]\)).*/\1/p' "$S/mcu_input_mode" 2>/dev/null)
   [ -n "$KMOD_SAVED_MODE" ] || KMOD_SAVED_MODE=1
 }
 
@@ -15,14 +15,14 @@ kmod_post_load() {
   input keyevent 224; sleep 1.0
   input keyevent 26;  sleep 1.2
   input keyevent 26;  sleep 2.0
-  echo "${KMOD_SAVED_MODE:-1}" > $S/mcu_input_mode
+  echo "${KMOD_SAVED_MODE:-1}" > "$S/mcu_input_mode"
   sleep 1
 }
 
 kmod_verify() {
   # 读回来是 "input_mode=dpad(1)"（真机）或者裸数字（模拟环境）
-  cur=$(sed -n 's/.*(\([0-9]\)).*/\1/p; s/^\([0-9]\)$/\1/p' $S/mcu_input_mode 2>/dev/null)
-  [ "$cur" = "${KMOD_SAVED_MODE:-1}" ] || { echo "输入模式未恢复: $(cat $S/mcu_input_mode 2>/dev/null)"; return 1; }
+  cur=$(sed -n 's/.*(\([0-9]\)).*/\1/p; s/^\([0-9]\)$/\1/p' "$S/mcu_input_mode" 2>/dev/null)
+  [ "$cur" = "${KMOD_SAVED_MODE:-1}" ] || { echo "输入模式未恢复: $(cat "$S/mcu_input_mode" 2>/dev/null)"; return 1; }
   case "${KMOD_SAVED_MODE:-1}" in
     1) N='"AYANEO Controller"' ;;
     0) N='"Microsoft X-Box 360 pad"' ;;
@@ -32,5 +32,5 @@ kmod_verify() {
 }
 
 kmod_describe() {
-  echo "$(cat $S/mcu_input_mode 2>/dev/null) id=$(cat $S/mcu_input_id 2>/dev/null) $(cat $S/mcu_debug 2>/dev/null)"
+  echo "$(cat "$S/mcu_input_mode" 2>/dev/null) id=$(cat "$S/mcu_input_id" 2>/dev/null) $(cat "$S/mcu_debug" 2>/dev/null)"
 }

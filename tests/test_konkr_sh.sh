@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2016  # check 的断言故意用单引号，延迟到 eval 时才展开
 # 设备端 konkr.sh 的逻辑测试：在模拟环境里跑真实脚本，覆盖 docs/08 §9 真机验证过的全部场景（以及更多）。
 #
 # 用法: tests/test_konkr_sh.sh [被测 shell，默认 sh]      # CI 里分别用 mksh（Android 的 sh）和 dash 各跑一遍

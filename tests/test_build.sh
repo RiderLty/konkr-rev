@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2015  # 「A && ok || bad」：ok 恒返回 0，不会误走 bad
 # 构建期测试：历史产物可复现、各种危险输入必须被拒绝、盖章确定性、仿真能抓到错误规则、profile 语法检查。
 # 用法: tests/test_build.sh            （需要 clang / llvm-objdump / Unicorn：KONKR_UC_PY，见 docs/08）
 set -u
