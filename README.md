@@ -18,7 +18,7 @@
 | 手柄全链路（MCU→SPI→驱动→evdev→Android→DroidDeck/Steam） | ✅ 已梳理 | [docs/02](docs/02-controller-pipeline.md) |
 | `tc_mcu_joystick.ko` 逆向 | ✅ 关键函数/地址/缓冲布局已标注 | [docs/04](docs/04-tc_mcu_joystick-reverse.md) |
 | 手柄回报率 250Hz → 1000Hz | 📝 已分析未实施（改 1 条指令即可试） | [docs/06](docs/06-report-rate.md) |
-| 开机自动加载补丁驱动 | ⏳ 未做（重启后手动 `deploy.sh daily`，或在设备上 `sh /data/local/tmp/konkr/konkr.sh apply`） | [docs/07](docs/07-ideas-and-todo.md) |
+| 开机自动加载补丁驱动 | ⏳ 未做（重启后手动 `deploy.sh daily@latest`，或在设备上 `sh /data/local/tmp/konkr/konkr.sh apply`） | [docs/07](docs/07-ideas-and-todo.md) |
 
 ## 目录结构
 
@@ -46,7 +46,8 @@ konkr-rev/
 │   ├── capture/              4 路带时间戳采集、快照
 │   ├── analysis/             找幽灵帧、坏帧分类统计
 │   ├── module/               补丁构建(带安全检查)、多补丁叠加 kmod_build、Unicorn 仿真、应急回滚
-│   └── deploy/               build_bundle.py（profile→bundle）、deploy.sh（上位机）、konkr.sh（设备端）
+│   └── deploy/               build_bundle.py（profile→bundle）、release.sh（打标签发布）、deploy.sh（上位机）、konkr.sh（设备端）
+├── tests/                    设备端脚本逻辑测试（模拟环境，mksh/dash）+ 构建期测试；CI 每次都跑
 ├── kmods/<模块>/<关注点>/<版本>/  内核模块补丁源码（patch.conf + stub.s + README，含 v2 死机版反面教材）
 ├── features/<功能>/          运行期功能（apply/revert/status 脚本，幂等）
 ├── profiles/*.conf           命名组合：daily（日常）、selftest（管线自检）
@@ -68,9 +69,11 @@ tools/status.sh                     # 看手柄驱动状态（只读）
 tools/xsu.sh 'id'                   # → uid=0(root)
 
 # 重启后补丁会丢失，重新应用日常 profile（构建 → 推送 → 校验 → 加载，可重复执行，已生效就跳过）：
-tools/deploy/deploy.sh daily
+tools/deploy/deploy.sh daily@latest   # 用最新 GitHub Release（CI 测试+构建）的产物
 tools/deploy/deploy.sh status       # 运行中模块到底是哪个版本（按 build-id 判断）
 tools/deploy/deploy.sh log 40       # 设备端操作日志
+# 发布新版本（改动提交并 push 后；Agent 可自行执行）：
+tools/deploy/release.sh --deploy daily
 # 回滚：
 tools/deploy/deploy.sh revert       # 或直接重启；不依赖 bundle 的应急回滚：tools/module/rollback.sh
 

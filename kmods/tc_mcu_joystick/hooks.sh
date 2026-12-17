@@ -1,6 +1,6 @@
 # tc_mcu_joystick 设备端钩子。由 konkr.sh 在 root 下 source，不要单独执行。
 # 约定的函数：kmod_pre_unload / kmod_post_load / kmod_verify / kmod_describe
-S=/sys/bus/spi/devices/spi0.0
+S=${KONKR_T_SPI:-/sys/bus/spi/devices/spi0.0}   # KONKR_T_SPI 只在 CI 模拟测试中设置
 
 kmod_pre_unload() {
   # 记住当前输入模式（0=xpad 1=dpad 2=kbm），换完模块后恢复；读不到就按原厂默认 dpad(1)
@@ -20,8 +20,9 @@ kmod_post_load() {
 }
 
 kmod_verify() {
-  grep -q "(${KMOD_SAVED_MODE:-1})" $S/mcu_input_mode 2>/dev/null \
-    || { echo "输入模式未恢复: $(cat $S/mcu_input_mode 2>/dev/null)"; return 1; }
+  # 读回来是 "input_mode=dpad(1)"（真机）或者裸数字（模拟环境）
+  cur=$(sed -n 's/.*(\([0-9]\)).*/\1/p; s/^\([0-9]\)$/\1/p' $S/mcu_input_mode 2>/dev/null)
+  [ "$cur" = "${KMOD_SAVED_MODE:-1}" ] || { echo "输入模式未恢复: $(cat $S/mcu_input_mode 2>/dev/null)"; return 1; }
   case "${KMOD_SAVED_MODE:-1}" in
     1) N='"AYANEO Controller"' ;;
     0) N='"Microsoft X-Box 360 pad"' ;;

@@ -2,7 +2,7 @@
 
 ## 手柄
 
-- [ ] **开机自动加载**。现在每次重启都要手动执行 `tools/deploy/deploy.sh daily`。`konkr.sh apply` 已经可重入、会自动提权、失败会回滚，所以自启方案只需要在开机后调用 `sh /data/local/tmp/konkr/konkr.sh apply`。可选方案：
+- [ ] **开机自动加载**。现在每次重启都要手动执行 `tools/deploy/deploy.sh daily@latest`。`konkr.sh apply` 已经可重入、会自动提权、失败会回滚，所以自启方案只需要在开机后调用 `sh /data/local/tmp/konkr/konkr.sh apply`。可选方案：
   - 用一个有开机自启能力的 App（或 DroidDeck 配置）在开机后通过 `/dev/socket/xsud` 执行它；
   - 研究系统是否有可写的 init 脚本钩子（`/data/…` 下厂商脚本、`init.svc` 触发器）；
   - 任何方案都必须保留"insmod 失败就加载原厂模块"的回退，而且要在亮屏后再做模式恢复。

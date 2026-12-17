@@ -1,0 +1,13 @@
+# tests
+
+| 脚本 | 测什么 | 需要 |
+|---|---|---|
+| `test_konkr_sh.sh [shell]` | 设备端 `konkr.sh` 的全部逻辑：apply/revert/check/status/forget、可重入（重复执行不碰模块）、前置检查拒绝（模拟 OTA、坏文件）、失败自动回滚（insmod 失败 / build-id 不符 / 手柄没注册）、rmmod 被占用、功能失败、锁（活锁、跨开机残留锁、死进程锁）、跨开机提示、日志轮转。44 项 | 任意 POSIX shell + python3 |
+| `test_build.sh` | 构建期：v1/v3/v3.1 复现历史 sha256；盖章确定性；**必须拒绝**的情况（crashed 版本、重复关注点、区间重叠、重定位区、源码被改、机器码与规则不符被仿真抓出、原厂基线不符、profile 语法错）都要按**正确的原因**拒绝。26 项 | clang、llvm-objdump、Unicorn（`KONKR_UC_PY`） |
+| `run_all.sh` | 以上全部；设备端脚本用 mksh（Android 的 /system/bin/sh）和 dash 各跑一遍 | |
+
+`test_konkr_sh.sh` 的模拟环境：用 `KONKR_T_*` 环境变量把 `/proc/modules`、`/sys/module`、`boot_id`、手柄 sysfs 指向临时目录，用桩命令替换 `insmod`/`rmmod`/`getevent`/`input`/`dmesg`/`sleep`。桩 `insmod` 按 .ko 的 sha256 查表得到 build-id，查不到就报 `Exec format error`（和内核一样），并写入与真机二进制格式相同的 build-id note。真机上这些变量都不设置，`konkr.sh` 的行为不变。
+
+测试有没有真的在测：2026-12-17 往 konkr.sh 里故意注入两个 bug（去掉幂等跳过、去掉失败回滚），套件分别报 2 项和 4 项失败；恢复后全部通过。
+
+改了 `konkr.sh`、`hooks.sh`、`kmod_build.py`、`build_bundle.py` 或者任何补丁，都先跑 `tests/run_all.sh`。新增场景时，先在真机上验证，再把它变成这里的一项测试。

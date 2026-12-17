@@ -2,8 +2,10 @@
 # deploy.sh —— 上位机一键部署：构建/解包 bundle → 推送 → 逐文件校验 → 在设备上执行 konkr.sh。
 #
 # 用法:
-#   tools/deploy/deploy.sh <profile> [apply|check]          # 从源码确定性构建 profiles/<profile>.conf 后部署（默认 apply）
-#   tools/deploy/deploy.sh <konkr-xxx.tar.gz> [apply|check] # 部署现成 bundle（例如 GitHub Release 下载的 CI 产物）
+#   tools/deploy/deploy.sh <profile>@latest [apply|check]   # ★正式用法：部署最新 GitHub Release 里 CI 测试并构建的产物
+#   tools/deploy/deploy.sh <profile>@<标签> [apply|check]   # 部署指定 Release（如 daily@v20261217-103000）
+#   tools/deploy/deploy.sh <konkr-xxx.tar.gz> [apply|check] # 部署一个本地 bundle 包
+#   tools/deploy/deploy.sh <profile> [apply|check]          # 开发调试：本机从源码构建后部署（依赖本地工具链）
 #   tools/deploy/deploy.sh status                           # 设备上当前 bundle 的状态（只读）
 #   tools/deploy/deploy.sh log [N]                          # 设备端操作日志最近 N 行
 #   tools/deploy/deploy.sh revert [--force]                 # 恢复原厂
@@ -11,7 +13,8 @@
 # 设备地址：$KONKR_ADB > 仓库根 .device（tools/adb-connect.sh 写入）。
 #
 # 流程（apply/check 时）:
-#   1. 得到 bundle 目录：profile → build_bundle.py；tar.gz → 解包并按 SHA256SUMS 校验
+#   1. 得到 bundle 目录：profile@标签 → 下载 Release 资产（缓存在 build/releases/<标签>/）并按 Release 的 SHA256SUMS 校验；
+#      tar.gz → 解包并按包内 SHA256SUMS 校验；profile → 本机 build_bundle.py
 #   2. 若设备上有正在进行的 konkr.sh 操作 → 中止
 #   3. push 到 /data/local/tmp/konkr.stage → sync → 设备端逐文件 sha256 与本地比对（不一致 → 中止，设备不受影响）
 #   4. 新 bundle 不再包含的旧模块/功能 → 先用旧 bundle 的 `konkr.sh forget <名字>` 撤销
@@ -25,8 +28,9 @@ source "$(dirname "$0")/../lib.sh"
 REMOTE=/data/local/tmp/konkr
 STAGE=/data/local/tmp/konkr.stage
 SWAPLOG="$KONKR_ROOT/logs/module-swaps.log"
+GH_REPO=${KONKR_GH_REPO:-RiderLty/konkr-rev}   # Release 所在仓库
 
-usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 [ $# -ge 1 ] || usage
 TARGET=$1; CMD=${2:-apply}
 
@@ -98,6 +102,23 @@ case "$CMD" in apply|check) ;; *) usage;; esac
 
 # ---------- 1. 准备 bundle ----------
 TMP=$(mktemp -d); trap 'stop_dmesg; rm -rf "$TMP"' EXIT
+if [[ "$TARGET" == *@* ]]; then
+  PROF=${TARGET%@*}; TAG=${TARGET#*@}
+  command -v gh >/dev/null || die "需要 gh（GitHub CLI）来下载 Release"
+  if [ "$TAG" = latest ]; then
+    TAG=$(gh release view -R "$GH_REPO" --json tagName -q .tagName) || die "取不到最新 Release"
+  fi
+  REL="$KONKR_ROOT/build/releases/$TAG"; mkdir -p "$REL"
+  if [ ! -f "$REL/konkr-$PROF.tar.gz" ] || [ ! -f "$REL/SHA256SUMS" ]; then
+    say "下载 Release $TAG 的 konkr-$PROF.tar.gz …"
+    gh release download "$TAG" -R "$GH_REPO" -D "$REL" --clobber -p "konkr-$PROF.tar.gz" -p SHA256SUMS \
+      || die "下载失败（Release $TAG 里没有 profile $PROF？）"
+  fi
+  ( cd "$REL" && grep " konkr-$PROF.tar.gz\$" SHA256SUMS | sha256sum -c --quiet - ) \
+    || die "konkr-$PROF.tar.gz 与 Release $TAG 的 SHA256SUMS 不符"
+  say "Release $TAG：konkr-$PROF.tar.gz sha256 已与 Release 的 SHA256SUMS 核对一致"
+  TARGET="$REL/konkr-$PROF.tar.gz"
+fi
 if [ -f "$TARGET" ] && [[ "$TARGET" == *.tar.gz ]]; then
   tar -xzf "$TARGET" -C "$TMP" || die "解包失败: $TARGET"
   BUNDLE="$TMP/konkr"
@@ -106,7 +127,7 @@ if [ -f "$TARGET" ] && [[ "$TARGET" == *.tar.gz ]]; then
   say "使用现成 bundle: ${TARGET}（tar sha256 $(sha_local "$TARGET")）"
 else
   [ -f "$KONKR_ROOT/profiles/$TARGET.conf" ] || die "找不到 profile: profiles/$TARGET.conf"
-  say "从源码构建 profile $TARGET …"
+  say "从源码构建 profile $TARGET（开发调试用；正式部署请用 $TARGET@latest）…"
   python3 -I "$KONKR_ROOT/tools/deploy/build_bundle.py" "$TARGET" --out-dir "$TMP/konkr" --tar-dir "$TMP" \
     || die "构建失败（设备未受影响）"
   BUNDLE="$TMP/konkr"

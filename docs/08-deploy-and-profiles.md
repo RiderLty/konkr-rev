@@ -152,17 +152,21 @@ kmod 全部成功才按顺序 apply 各 feature（每个 feature 自身必须幂
 
 ```bash
 tools/adb-connect.sh <端口>                         # 或 export KONKR_ADB=<IP>:<端口>
-tools/deploy/deploy.sh daily                        # 从源码构建 daily 并 apply（最常用）
-tools/deploy/deploy.sh daily check                  # 只读预检：新 bundle 推到 stage 里检查，现役 bundle 不动
-tools/deploy/deploy.sh konkr-daily.tar.gz           # 部署 CI/Release 产物
+tools/deploy/deploy.sh daily@latest                 # ★正式用法：部署最新 Release（CI 测试 + 构建的产物）
+tools/deploy/deploy.sh daily@v20261217-103000       # 部署指定 Release
+tools/deploy/deploy.sh daily@latest check           # 只读预检：新 bundle 推到 stage 里检查，现役 bundle 不动
+tools/deploy/deploy.sh daily                        # 开发调试：本机从源码构建后部署（依赖本地工具链）
+tools/deploy/deploy.sh konkr-daily.tar.gz           # 部署一个本地 bundle 包
 tools/deploy/deploy.sh status | log 80 | revert [--force]
 ```
 
-流程：构建（或解包 tar 并按 SHA256SUMS 校验）→ 设备忙则中止 → push 到 `/data/local/tmp/konkr.stage` → `sync` → **设备端逐文件 sha256 与本地比对**（v2 死机后发现没落盘的文件会半截变 0）→ 新 bundle 不再包含的旧模块/功能先用**旧** bundle 的 `konkr.sh forget <名字>` 撤销 → 替换程序文件（保留日志和状态）→ 后台开 root dmesg 采集（`logs/deploy/<时间>-<命令>.dmesg.log`，只留驱动和内核异常行，gitignore）→ 执行 → 输出追加到 `logs/module-swaps.log`。
+**设备上正式使用的永远是 Release 产物**（用户 2026-12-17 定的规矩）：本地环境可能有未提交的改动、工具链不一样，CI 是唯一可信的构建源。本地构建只用来在发布前调试。Release 下载后缓存在 `build/releases/<标签>/`，并且会和 Release 的 `SHA256SUMS` 核对。
+
+流程：取得 bundle（下载 Release 并核对 sha256 / 解包 tar 并按 SHA256SUMS 校验 / 本机构建）→ 设备忙则中止 → push 到 `/data/local/tmp/konkr.stage` → `sync` → **设备端逐文件 sha256 与本地比对**（v2 死机后发现没落盘的文件会半截变 0）→ 新 bundle 不再包含的旧模块/功能先用**旧** bundle 的 `konkr.sh forget <名字>` 撤销 → 替换程序文件（保留日志和状态）→ 后台开 root dmesg 采集（`logs/deploy/<时间>-<命令>.dmesg.log`，只留驱动和内核异常行，gitignore）→ 执行 → 输出追加到 `logs/module-swaps.log`。
 
 adb 中途断开（换模块时会灭屏再亮屏，WiFi 偶尔会掉）：deploy.sh 发现没收到 `KONKR_RESULT` 时，会自动重连，等设备端锁释放后读 `state` 和 `konkr.log`，拿到真实结果。
 
-**重启之后**：内核补丁全部失效（设备回到原厂），bundle 文件还在。执行 `tools/deploy/deploy.sh daily`，或者在设备上执行 `sh /data/local/tmp/konkr/konkr.sh apply`，就会重新加载。`status` 会提示「上次操作发生在上一个开机周期」。
+**重启之后**：内核补丁全部失效（设备回到原厂），bundle 文件还在。执行 `tools/deploy/deploy.sh daily@latest`，或者在设备上执行 `sh /data/local/tmp/konkr/konkr.sh apply`，就会重新加载。`status` 会提示「上次操作发生在上一个开机周期」。
 
 ## 6. 构建可复现性与 CI/Release
 
@@ -170,14 +174,18 @@ adb 中途断开（换模块时会灭屏再亮屏，WiFi 偶尔会掉）：deplo
 
 1. **内容寻址**：每个补丁的 `STANDALONE_SHA256` 写在仓库里，每次构建都重新比对
 2. **确定性**：`BUNDLE_TIME` 取 HEAD 的提交时间；tar 内文件排序，mtime、属主、权限固定；gzip 头不含文件名和时间。同一 commit 在任何机器上构建，tar.gz 都逐字节相同（本机两次构建已验证，CI 每次也会验证）
-3. **CI**（`.github/workflows/build.yml`，Ubuntu + 上游 LLVM，和本机 Apple clang 是两套独立工具链）：shellcheck → 构建全部 profile（复现校验 + 仿真回测）→ 再构建一次逐字节比对 → 上传 artifact。推 `v*` 标签时把 `konkr-<profile>.tar.gz` 和 `SHA256SUMS` 发布到 GitHub Release
+3. **CI**（`.github/workflows/build.yml`，Ubuntu + 上游 LLVM，和本机 Apple clang 是两套独立工具链）：shellcheck → **测试**（`tests/`：设备端 konkr.sh 逻辑 44 项，分别用 mksh 和 dash 跑；构建期 26 项）→ 构建全部 profile（复现校验 + 仿真回测）→ 再构建一次逐字节比对 → 上传 artifact。推 `v*` 标签时，以上全部通过后才发布到 GitHub Release
+4. **测试**：见 `tests/README.md`。konkr.sh 的测试在模拟环境里跑真实脚本（假 sysfs、桩 insmod/rmmod），覆盖了 §9 真机验证的每一个场景。故意注入 bug 能被抓到（已验证）
+
+### 发布流程（Agent 可以随时自行发布，不用问）
 
 ```bash
-# 标签统一用 v + 时间戳（用户约定，2026-12-17）：v<YYYYMMDD>-<HHMMSS>
-T=v$(date +%Y%m%d-%H%M%S); git tag "$T" && git push origin "$T"     # 触发发布
-gh release download "$T" -p 'konkr-daily.tar.gz'      # 或者：gh release download -p 'konkr-daily.tar.gz'（取最新一个）
-tools/deploy/deploy.sh konkr-daily.tar.gz
+tools/deploy/release.sh                  # 检查（main、干净、已推送）→ 打 v<YYYYMMDD>-<HHMMSS> 标签 → 推送
+                                         # → 等 CI（测试→构建→发布）→ 下载并核对 → build/releases/<标签>/
+tools/deploy/release.sh --deploy daily   # 发布完直接部署（= deploy.sh daily@<新标签>）
 ```
+
+CI 失败时不会生成 Release，标签保留作记录；修好以后重新发布一个新标签即可。
 
 本地构建的 `BUNDLE_GIT` 在工作区有未提交改动时带 `-dirty`。`status` 能看到设备上跑的是哪个 commit。
 
@@ -188,7 +196,7 @@ tools/deploy/deploy.sh konkr-daily.tar.gz
 1. `kmods/<模块>/<关注点>/v1/`：写 `stub.s`、`patch.conf`（先不填 `STANDALONE_SHA256`）、`README.md`
 2. 必要时在 `emulate_readdata.py` 加规则，或者为新位置写专用仿真器
 3. `python3 -I tools/module/kmod_build.py --module kmods/<模块> --patch <关注点>=v1 --out /tmp/x.ko --no-stamp`，把输出的 sha256 填进 `STANDALONE_SHA256`，再构建一遍确认一致
-4. 新建 `profiles/<实验名>.conf`（不要直接改 `daily`），`deploy.sh <实验名> check` → 告知用户风险 → `deploy.sh <实验名>`
+4. 新建 `profiles/<实验名>.conf`（不要直接改 `daily`），`tests/run_all.sh` → 提交并 push → `deploy.sh <实验名> check`（本机预检）→ 告知用户风险 → `release.sh --deploy <实验名>`
 5. 用户实际用过、确认稳定后，再把它加进 `daily`
 
 ### 改已有补丁

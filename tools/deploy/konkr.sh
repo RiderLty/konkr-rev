@@ -26,13 +26,18 @@ DIR=$(cd "$(dirname "$0")" && pwd)
 CMD=${1:-status}
 OPT=$2
 
-if [ "$(id -u)" != 0 ]; then
+# 测试注入点：tests/test_konkr_sh.sh 在 CI 的模拟环境里跑本脚本时设置；真机上这些变量都不设，取默认值。
+P_MODULES=${KONKR_T_MODULES:-/proc/modules}
+P_SYSMOD=${KONKR_T_SYSMOD:-/sys/module}
+P_BOOTID=${KONKR_T_BOOTID:-/proc/sys/kernel/random/boot_id}
+
+if [ "$(id -u)" != 0 ] && [ -z "$KONKR_T_ROOT" ]; then
   exec /product/bin/xsu "sh $DIR/konkr.sh $CMD $OPT"
 fi
 
 LOG=$DIR/konkr.log
 LOG_MAX=262144           # 256 KiB 轮转一次，保留 konkr.log.1
-BOOT_ID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
+BOOT_ID=$(cat "$P_BOOTID" 2>/dev/null)
 RESULT=OK
 T0=$(date +%s)
 
@@ -62,9 +67,9 @@ if [ "$CMD" = log ]; then tail -n "${OPT:-60}" "$LOG" 2>/dev/null; echo "KONKR_R
 getv()       { eval "echo \"\${KMOD_${1}_${2}}\""; }
 sha()        { sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
 short()      { echo "$1" | cut -c1-12; }
-loaded()     { grep -q "^$1 " /proc/modules; }
+loaded()     { grep -q "^$1 " "$P_MODULES"; }
 loaded_bid() {
-  f=/sys/module/$1/notes/.note.gnu.build-id
+  f=$P_SYSMOD/$1/notes/.note.gnu.build-id
   if [ -r "$f" ]; then od -An -tx1 -v "$f" | tr -d ' \n' | cut -c33-72; else echo none; fi
 }
 load_hooks() {
@@ -105,7 +110,7 @@ lock() {
 
 header() {
   log "=== $CMD${OPT:+ $OPT}  profile=$PROFILE  bundle git=$BUNDLE_GIT 构建于 $BUNDLE_TIME"
-  logq "pid=$$ boot_id=$BOOT_ID uptime=$(cut -d' ' -f1 /proc/uptime)s kernel=$(uname -r)"
+  logq "pid=$$ boot_id=$BOOT_ID uptime=$(cut -d' ' -f1 /proc/uptime 2>/dev/null)s kernel=$(uname -r)"
 }
 
 precheck() {   # $1=模块；只读。返回 0=可以动手
@@ -199,7 +204,7 @@ case "$CMD" in
     for f in $FEATURES; do s=$(run_feature "$f" status); echo "[feature] $f: $s"; done
     if [ -f "$DIR/state" ]; then
       ( . "$DIR/state"
-        note=""; [ "$BOOT_ID" != "$(cat /proc/sys/kernel/random/boot_id)" ] && note="（上一个开机周期的事；重启后内核补丁已失效，需要重新 apply）"
+        note=""; [ "$BOOT_ID" != "$(cat "$P_BOOTID")" ] && note="（上一个开机周期的事；重启后内核补丁已失效，需要重新 apply）"
         echo "上次操作: $LAST_ACTION → $LAST_RESULT @ $LAST_TIME $note" )
     else
       echo "上次操作: （无）"

@@ -56,8 +56,9 @@ python3 -I tools/module/kmod_build.py --module kmods/tc_mcu_joystick --patch <�
 #   新规则要先在 emulate_readdata.py 的 RULES 里加上 Python 参考实现
 
 # 3. 新建 profiles/<实验名>.conf，预检；告诉用户风险和回滚方法，得到同意后部署：
-tools/deploy/deploy.sh <实验名> check
-tools/deploy/deploy.sh <实验名>
+tests/run_all.sh                          # 全部测试通过后提交并 push
+tools/deploy/deploy.sh <实验名> check      # 本机构建，只读预检（可选）
+tools/deploy/release.sh --deploy <实验名>  # 打标签 → CI 测试/构建/发布 → 部署 Release 产物（设备上只用 CI 产物）
 
 # 4. 用户实际使用后：
 python3 -I tools/analysis/classify_invalid.py logs/<会话>/dmesg.log --from <加载时的 dmesg 时间>
@@ -69,6 +70,6 @@ tools/deploy/deploy.sh revert   # 或重启；应急：tools/module/rollback.sh
 
 ## 开机自动加载（未做，见 docs/07）
 
-现在重启后要执行一次 `tools/deploy/deploy.sh daily`（或在设备上执行 `sh /data/local/tmp/konkr/konkr.sh apply`）。`konkr.sh apply` 可以重入，将来开机自启只需要调用它。
+现在重启后要执行一次 `tools/deploy/deploy.sh daily@latest`（或在设备上执行 `sh /data/local/tmp/konkr/konkr.sh apply`）。`konkr.sh apply` 可以重入，将来开机自启只需要调用它。
 
 思路：利用开机后系统自己会调用 xsu，或者利用某个会自启的 App，在开机完成后执行 swap 流程。注意要等 `sys.boot_completed=1` 并且亮屏之后再操作，同时保留"insmod 失败就加载原厂模块"的回退。

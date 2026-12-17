@@ -42,3 +42,20 @@
 
 设备上是 profile **daily**（ghostfix=v3.1 盖章版，build-id `5b419631…`），bundle 在 `/data/local/tmp/konkr/`。重启后执行 `tools/deploy/deploy.sh daily` 或 `sh /data/local/tmp/konkr/konkr.sh apply`。
 旧的手工测试文件（`/data/local/tmp/tc_mcu_joystick_*.ko`、`dm.sh`、`dmesg_last`）还留在设备上，没删（等用户确认）。
+
+## 追加：Release 约定与自动化测试（同日 10:30 后）
+
+用户定下的规矩：
+
+1. Release 由 Agent 随时自行发布，标签用时间戳 → `v<YYYYMMDD>-<HHMMSS>`（CI 只认 `v*`）。
+2. **设备上用的必须是 CI 构建并测试过的 Release 产物**，不要依赖本地环境：打标签 → 推送 → CI 构建 → 下载 → 部署。
+3. CI 里一定要有测试。
+
+实施：
+
+- `tools/deploy/release.sh [--deploy <profile>]`：先检查（必须在 main、工作区干净、已推送），再打标签、推送，等 CI 跑完，下载产物并核对 SHA256SUMS，然后部署。
+- `deploy.sh <profile>@latest|@<标签>`：下载 Release 资产，缓存到 `build/releases/<标签>/`，与 Release 的 SHA256SUMS 核对后部署。`deploy.sh <profile>`（本机构建）降级为调试用途。
+- `tests/test_konkr_sh.sh`：在模拟环境（假 sysfs，桩 insmod/rmmod/getevent）里跑真实的 konkr.sh，共 44 项，覆盖上午真机验证的所有场景以及更多（rmmod 被占用、kmod_verify 失败、功能失败、死进程锁、跨开机提示、日志轮转）。CI 里分别用 mksh（Android 的 sh）和 dash 各跑一遍。为了能在模拟环境里跑，konkr.sh 加了 `KONKR_T_*` 注入点；hooks.sh 的模式比对改成同时兼容 `input_mode=dpad(1)` 和裸数字。真机上这些变量不设置，行为不变。
+- `tests/test_build.sh`：构建期 26 项，每个「必须拒绝」的用例都要断言拒绝原因，防止因为别的原因失败而被误判为通过。
+- 变异测试：往 konkr.sh 注入「去掉幂等跳过」，报 2 项失败；注入「去掉失败回滚」，报 4 项失败。证明测试确实在测东西。
+- 写测试时又踩了一次「中文全角括号紧跟变量」的坑，以及模拟 dmesg 时间戳不递增的问题（导致「换模块后的内核日志」用例失败，是模拟环境的问题，不是 konkr.sh 的问题）。

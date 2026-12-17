@@ -9,7 +9,7 @@
 2. 读对应 `docs/0x-*.md`。改内核模块之前 **必须** 完整读 `docs/05-kernel-module-hotpatch.md`。
 3. 连接设备：`tools/adb-connect.sh <端口>`（端口每次重启都变，问用户要；也可先试 mDNS）。之后所有脚本从 `.device` 读地址。
 4. 先 `tools/deploy/deploy.sh status` 看当前运行的模块是哪个版本（按 build-id 判断，见 docs/08）；`tools/status.sh` 看驱动细节。重启后一定是原厂。
-5. 部署/应用改动一律走 `tools/deploy/deploy.sh <profile>`（docs/08），不要再手工 rmmod/insmod。
+5. 部署/应用改动一律走 `tools/deploy/deploy.sh <profile>@latest`（docs/08），不要再手工 rmmod/insmod。
 
 ## 1. 安全红线（违反过就出过事）
 
@@ -42,7 +42,7 @@
 
 - 本机临时目录 `~/projects/tmp/aya-diag/` 是第一次排查时的原始现场，内容已经全部归档到这里，**新工作不要再往那里写**。
 - `.device` 文件（当前 ADB 地址）不要提交。
-- **Release**：用户已授权 Agent 随时发布，不用再问。标签用 `v<YYYYMMDD>-<HHMMSS>`（`v` + 时间戳；CI 只认 `v*`）。只在 main 上 CI 通过的、干净（非 dirty）的 commit 上打标签；改了补丁、脚本或 profile 并且真机验证过以后就可以发。
+- **Release**：用户已授权 Agent 随时发布，不用再问。用 `tools/deploy/release.sh`（标签 `v<YYYYMMDD>-<HHMMSS>`）。**设备上正式使用的必须是 Release 产物**（`deploy.sh <profile>@latest`），不要依赖本地构建；本地构建（`deploy.sh <profile>`）只用于发布前调试。CI 里必须有测试：改了 konkr.sh/hooks/构建脚本/补丁要同步补 `tests/`，本机先跑 `tests/run_all.sh`。
 
 ## 3. 标准工作流
 
@@ -56,7 +56,7 @@
 4. `emulate_readdata.py`（或针对新位置写的仿真器）跑日志真实帧、随机帧，`mismatches=0`、不写内存、callee-saved 寄存器不变。
 5. 新建实验 profile，`deploy.sh <profile> check`；向用户说明改了什么、风险、回滚方法，**拿到同意后**再 `deploy.sh <profile>`。
 6. 让用户实际使用，然后用 `classify_invalid.py` 看是否存在连续 run（即误杀）。
-7. 稳定后加进 `profiles/daily.conf`；更新补丁 README、`docs/05`、README 状态表、journal。
+7. 稳定后加进 `profiles/daily.conf`，`tests/run_all.sh` 通过后提交，`tools/deploy/release.sh --deploy daily`；更新补丁 README、`docs/05`、README 状态表、journal。
 
 ## 4. 设备操作速查
 
