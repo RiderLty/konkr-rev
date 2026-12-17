@@ -53,7 +53,7 @@ stop_dmesg() {
   [ -n "$DMESG_PID" ] || return 0
   sleep 1; pkill -P "$DMESG_PID" 2>/dev/null; kill "$DMESG_PID" 2>/dev/null; wait "$DMESG_PID" 2>/dev/null
   DMESG_PID=""
-  say "内核日志（已过滤）: ${DLOG#$KONKR_ROOT/}（$(wc -l < "$DLOG" | tr -d ' ') 行）"
+  say "内核日志（已过滤）: ${DLOG#"$KONKR_ROOT"/}（$(wc -l < "$DLOG" | tr -d ' ') 行）"
 }
 trap 'stop_dmesg' EXIT
 
