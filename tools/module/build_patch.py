@@ -4,9 +4,10 @@
 用法（重现当前在用的 v3.1）:
   python3 -I tools/module/build_patch.py \
       --ko firmware/stock/vendor_dlkm/tc_mcu_joystick.ko \
-      --stub patches/tc_mcu_joystick/v3.1-crossstick/stub_v3.1.s \
+      --stub kmods/tc_mcu_joystick/ghostfix/v3.1/stub.s \
       --start 0x14c8 --end 0x1548 \
-      --out firmware/built/tc_mcu_joystick_v3.1.ko
+      --out /tmp/tc_mcu_joystick_v3.1.ko
+  （日常不要直接调用本脚本：用 tools/module/kmod_build.py，它会读 patch.conf、叠加多个补丁、复现校验并跑仿真）
   期望 sha256 = a93d4d60074b005611f3151c0a28cbf536b27724686be17032a1db609a16cd1b
 
 检查项（任何一项不过直接失败，不写文件）:
@@ -17,10 +18,14 @@
      覆盖掉桩指令变成垃圾。离线 objdump 看不出来。
   4. 其它 section（__bug_table/__jump_table/.altinstructions 等）不能有指向该区间的重定位
   5. 区间外不能有跳转跳进 (start,end) 内部（只允许从 start 进入）
-需要: clang（Xcode CLT 自带，--target=aarch64-none-elf）、llvm-objdump（/Library/Developer/CommandLineTools/usr/bin/）
+需要: clang（Xcode CLT 自带，--target=aarch64-none-elf）、llvm-objdump（macOS: /Library/Developer/CommandLineTools/usr/bin/；Linux: PATH，或设 LLVM_OBJDUMP）
 """
 import argparse, hashlib, re, struct, subprocess, sys, tempfile, os
-OBJDUMP=os.environ.get('LLVM_OBJDUMP','/Library/Developer/CommandLineTools/usr/bin/llvm-objdump')
+import shutil
+# 顺序：$LLVM_OBJDUMP > macOS Xcode CLT 路径 > PATH 里的 llvm-objdump（Linux/CI）
+OBJDUMP=(os.environ.get('LLVM_OBJDUMP')
+         or next((p for p in ['/Library/Developer/CommandLineTools/usr/bin/llvm-objdump'] if os.path.exists(p)), None)
+         or shutil.which('llvm-objdump') or 'llvm-objdump')
 NOP=0xd503201f
 
 def sections(buf):

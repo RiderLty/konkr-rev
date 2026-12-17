@@ -12,12 +12,13 @@
 | 课题 | 状态 | 文档 |
 |---|---|---|
 | 手柄"幽灵按键"（自己乱按 7 个键、Steam 菜单被呼出） | ✅ **根因已定位**：SPI 读帧错位，key 槽读到包头魔数 `0x454F`；原厂驱动去重检查有漏洞 | [docs/03](docs/03-ghost-input-investigation.md) |
-| 驱动热补丁 | ✅ **v3.1 在用（仅内存，重启即恢复原厂）**；实测幽灵键归零、斜推摇杆不误杀 | [docs/05](docs/05-kernel-module-hotpatch.md) |
+| 驱动热补丁 | ✅ **v3.1 在用（仅内存，重启即恢复原厂）**；实测幽灵键归零、斜推摇杆不误杀。设备上当前是 profile `daily`（盖章版 build-id `5b419631…`） | [docs/05](docs/05-kernel-module-hotpatch.md) |
+| 部署体系（kmods/features/profiles → bundle，一键 apply/revert，可重入，CI 可复现构建） | ✅ 2026-12-17 建成并完成真机验证（含失败自动回滚、adb 断线、并发） | [docs/08](docs/08-deploy-and-profiles.md) |
 | 免 root 执行 root 命令 | ✅ 厂商后门 `/product/bin/xsu '<cmd>'`（uid=0） | [docs/01](docs/01-access-adb-root.md) |
 | 手柄全链路（MCU→SPI→驱动→evdev→Android→DroidDeck/Steam） | ✅ 已梳理 | [docs/02](docs/02-controller-pipeline.md) |
 | `tc_mcu_joystick.ko` 逆向 | ✅ 关键函数/地址/缓冲布局已标注 | [docs/04](docs/04-tc_mcu_joystick-reverse.md) |
 | 手柄回报率 250Hz → 1000Hz | 📝 已分析未实施（改 1 条指令即可试） | [docs/06](docs/06-report-rate.md) |
-| 开机自动加载补丁驱动 | ⏳ 未做 | [docs/07](docs/07-ideas-and-todo.md) |
+| 开机自动加载补丁驱动 | ⏳ 未做（重启后手动 `deploy.sh daily`，或在设备上 `sh /data/local/tmp/konkr/konkr.sh apply`） | [docs/07](docs/07-ideas-and-todo.md) |
 
 ## 目录结构
 
@@ -34,6 +35,7 @@ konkr-rev/
 │   ├── 05-kernel-module-hotpatch.md    热补丁方法论、v1→v3.1 演进、v2 死机复盘、安全清单
 │   ├── 06-report-rate.md               回报率分析与 1000Hz 方案
 │   ├── 07-ideas-and-todo.md            待办与后续方向
+│   ├── 08-deploy-and-profiles.md       部署体系：两个组合点、bundle、konkr.sh、CI/Release、验证记录
 │   ├── references.md                   外部资料链接
 │   └── journal/                        按日期的工作日志与原始对话整理
 ├── tools/
@@ -43,11 +45,15 @@ konkr-rev/
 │   ├── status.sh             一键看驱动/手柄状态
 │   ├── capture/              4 路带时间戳采集、快照
 │   ├── analysis/             找幽灵帧、坏帧分类统计
-│   └── module/               补丁构建(带安全检查)、Unicorn 仿真、热替换、回滚
-├── patches/tc_mcu_joystick/  各版本补丁源码与说明（含 v2 死机版，作为反面教材保留）
+│   ├── module/               补丁构建(带安全检查)、多补丁叠加 kmod_build、Unicorn 仿真、应急回滚
+│   └── deploy/               build_bundle.py（profile→bundle）、deploy.sh（上位机）、konkr.sh（设备端）
+├── kmods/<模块>/<关注点>/<版本>/  内核模块补丁源码（patch.conf + stub.s + README，含 v2 死机版反面教材）
+├── features/<功能>/          运行期功能（apply/revert/status 脚本，幂等）
+├── profiles/*.conf           命名组合：daily（日常）、selftest（管线自检）
+├── .github/workflows/        CI：可复现构建 + 仿真回测，打 v* 标签发布 Release
 ├── firmware/
 │   ├── stock/                从设备拉下来的原厂文件（.ko、xsu/xsud、反汇编）
-│   ├── built/                构建出的补丁 .ko
+│   ├── built/                手工阶段的历史补丁 .ko（未盖章，留作证据；新产物在 build/，不入库）
 │   └── SHA256SUMS
 ├── third_party/              ROCKNIX 社区同源驱动补丁（协议参考）
 └── logs/                     原始采集日志（按会话日期分目录）+ module-swaps.log
@@ -61,11 +67,15 @@ tools/adb-connect.sh 37659          # 端口看掌机「开发者选项→无线
 tools/status.sh                     # 看手柄驱动状态（只读）
 tools/xsu.sh 'id'                   # → uid=0(root)
 
-# 重启后补丁会丢失，重新加载 v3.1：
-tools/capture/start-capture.sh $(date +%F)-session   # 先开采集留证据
-tools/module/swap-module.sh firmware/built/tc_mcu_joystick_v3.1.ko
+# 重启后补丁会丢失，重新应用日常 profile（构建 → 推送 → 校验 → 加载，可重复执行，已生效就跳过）：
+tools/deploy/deploy.sh daily
+tools/deploy/deploy.sh status       # 运行中模块到底是哪个版本（按 build-id 判断）
+tools/deploy/deploy.sh log 40       # 设备端操作日志
 # 回滚：
-tools/module/rollback.sh            # 或直接重启
+tools/deploy/deploy.sh revert       # 或直接重启；不依赖 bundle 的应急回滚：tools/module/rollback.sh
+
+# 也可以不用电脑，在设备上（adb shell 或终端 App）：
+#   sh /data/local/tmp/konkr/konkr.sh apply|status|revert
 ```
 
 ## 一句话结论（幽灵按键）

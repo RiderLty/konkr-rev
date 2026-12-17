@@ -2,7 +2,7 @@
 
 ## 入库（可公开）的内容
 
-- `module-swaps.log`：所有热替换/回滚的记录（`swap-module.sh` / `rollback.sh` 自动追加；2026-12-17 之前的内容来自旧现场 `exp2_patch.log`）
+- `module-swaps.log`：所有热替换/回滚的记录（`tools/deploy/deploy.sh` / `rollback.sh` 自动追加；2026-12-17 10:15 之前的条目来自已删除的 `swap-module.sh`；2026-12-17 之前的内容来自旧现场 `exp2_patch.log`）
 - `2026-12-17-ghost-input/`：第一次排查的现场，公开版只保留手柄驱动相关的行
   - `raw_input.log.gz`：`getevent -lt` 全部输入事件（内核时间 1324 → ~7094s，含 **29 次幽灵帧**，最后一次 5291.017）
   - `dmesg_stream.mcu.log.gz`：**主证据**，14584 行。含 1002 次 `Head check failed`、实验 1 `mcu_debug=1` 期间的 **5420 行 `key=…` 原始帧**（其中 2 帧是 `key=0x454f`）、v1 期间的 **447 条 `data invalid`**

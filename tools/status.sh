@@ -4,7 +4,8 @@ source "$(dirname "$0")/lib.sh"
 xsu '
 echo "uptime(含休眠)=$(cut -d" " -f1 /proc/uptime)  build=$(getprop ro.build.display.id)"
 echo "--- module"; grep tc_mcu /proc/modules
-echo "--- loaded .ko 来源(无法直接得知, 看 /data/local/tmp 与 dmesg 中最近的 insmod 时间)"; ls -l /data/local/tmp/tc_mcu_joystick*.ko 2>/dev/null
+echo "--- 运行中模块 build-id（原厂 159e76b1…；daily/ghostfix=v3.1 盖章版 5b419631…；详见 deploy.sh status）"
+od -An -tx1 -v /sys/module/tc_mcu_joystick/notes/.note.gnu.build-id 2>/dev/null | tr -d " \n" | cut -c33-72
 S=/sys/bus/spi/devices/spi0.0
 echo "--- sysfs"; for f in mcu_input_mode mcu_input_id mcu_debug mcu_delay mcu_irq_rate; do echo "$f: $(cat $S/$f)"; done
 echo "--- spi stats"; for f in messages errors timedout; do echo "$f: $(cat $S/statistics/$f)"; done

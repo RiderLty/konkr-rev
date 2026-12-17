@@ -2,7 +2,6 @@
 // Buffer at sp: [0]=key [1]=x [2]=y [3]=z [4]=rz [5]=trig [6..8]=heads (already verified).
 // Falls through to 0x1548 (accept frame); rejects by branching to 0x15d8 ("data invalid").
 .text
-.global s
 s:
     mov  w4, #0x4159
     mov  w5, #0x414e
@@ -39,5 +38,5 @@ next:
     b.ne outer
     b    accept
 reject:
-    .word 0                         // placeholder -> b 0x15d8
+    b    s + (0x15d8 - 0x14c8)     // -> "data invalid" 丢帧路径
 accept:

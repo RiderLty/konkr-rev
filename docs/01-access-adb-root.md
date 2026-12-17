@@ -36,7 +36,8 @@ service xsud /product/bin/xsud --root_seclabel=u:r:su:s0
 adb -s $D shell "/product/bin/xsu 'dmesg | tail'"     # 注意两层引号
 tools/xsu.sh 'lsmod | grep tc_mcu'                   # 仓库封装
 ```
-- 命令里有 `$` 时，要转义成 `\$`，避免在本机或 adb shell 层被提前展开。参考 `tools/module/swap-module.sh` 的写法。
+- 命令里有 `$` 时，要转义成 `\$`，避免在本机或 adb shell 层被提前展开。参考 `tools/module/rollback.sh`、`tools/deploy/deploy.sh` 的写法。
+- 经 xsu 执行的命令，**退出码传不回来**（总是 0）。需要判断成败时，让命令把结果打印出来（例如 `konkr.sh` 最后一行的 `KONKR_RESULT=`）。
 - 长时间阻塞的命令（`dmesg -w`、`cat /dev/kmsg`）会占住一个 xsud 会话；用完要 kill 掉本地的 adb 进程。之前误触发的 `/dev/kmsg` 阻塞读进程需要手动清理：`tools/xsu.sh 'pkill -f kmsg'`。
 - shell 用户本身就能读 `dmesg`、`getevent`、`logcat -b all`（属于 input/log 组）；需要 root 的是 `dmesg -w`、sysfs 写入、insmod/rmmod、读 `/vendor_dlkm`（实际 adb pull 也能读到）。
 

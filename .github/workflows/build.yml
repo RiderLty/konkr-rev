@@ -1,0 +1,86 @@
+# CI：从源码确定性构建全部 profile 的 bundle，并做发布前的全部验证。
+#   - 每次 push / PR：shellcheck → 构建（含每个补丁的 sha256 复现校验 + Unicorn 真实帧回测）
+#                     → 再构建一次逐字节比对（可复现性）→ 产物作为 workflow artifact 保留 30 天
+#   - 推 v* 标签：额外把 konkr-<profile>.tar.gz 与 SHA256SUMS 发布到 GitHub Release
+# 上机：gh release download <标签> -p 'konkr-daily.tar.gz' && tools/deploy/deploy.sh konkr-daily.tar.gz
+# 详见 docs/08-deploy-and-profiles.md
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装工具链（clang/llvm-objdump/shellcheck/unicorn）
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang llvm shellcheck
+          python3 -m venv /tmp/uc-venv
+          /tmp/uc-venv/bin/pip install -q 'unicorn>=2,<3'
+          clang --version | head -1; llvm-objdump --version | head -2; /tmp/uc-venv/bin/python -c 'import unicorn; print("unicorn", unicorn.__version__)'
+
+      - name: shellcheck（设备端脚本按 POSIX sh 检查）
+        run: |
+          shellcheck -s sh -e SC1090,SC1091,SC2034,SC2154,SC3043 \
+            tools/deploy/konkr.sh kmods/*/hooks.sh features/*/*.sh
+          shellcheck -e SC1091,SC2034 tools/deploy/deploy.sh
+
+      - name: 构建全部 profile（复现校验 + 仿真回测）
+        env:
+          KONKR_UC_PY: /tmp/uc-venv/bin/python
+        run: python3 -I tools/deploy/build_bundle.py --all --out-dir build/bundles --tar-dir dist
+
+      - name: 可复现性：再构建一次，必须逐字节相同
+        env:
+          KONKR_UC_PY: /tmp/uc-venv/bin/python
+        run: |
+          python3 -I tools/deploy/build_bundle.py --all --out-dir /tmp/b2 --tar-dir /tmp/d2 > /dev/null
+          (cd dist && sha256sum konkr-*.tar.gz) > /tmp/a.sum
+          (cd /tmp/d2 && sha256sum konkr-*.tar.gz) > /tmp/b.sum
+          diff /tmp/a.sum /tmp/b.sum
+          cp /tmp/a.sum dist/SHA256SUMS
+          cat dist/SHA256SUMS
+          grep -h '_SHA256=\|_BUILDID=' build/bundles/*/manifest | sort -u
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: konkr-bundles-${{ github.sha }}
+          path: dist/
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: konkr-bundles-${{ github.sha }}
+          path: dist
+      - name: 发布到 GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          {
+            echo "CI 从 \`${GITHUB_SHA::12}\` 确定性构建；每个补丁已做 sha256 复现校验与 Unicorn 真实帧回测。"
+            echo
+            echo '上机：`tools/deploy/deploy.sh konkr-<profile>.tar.gz`（会先在设备上逐文件校验 sha256）。'
+            echo
+            echo '```'; cat SHA256SUMS; echo '```'
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+            --notes-file notes.md konkr-*.tar.gz SHA256SUMS

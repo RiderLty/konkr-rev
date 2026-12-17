@@ -47,6 +47,7 @@ def sections(buf):
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--ko',required=True); ap.add_argument('--rule',default='none',choices=RULES)
     ap.add_argument('--log',action='append',default=[]); ap.add_argument('--random',type=int,default=0)
+    ap.add_argument('--max-debug-reject',type=int,default=-1,help='mcu_debug 正常帧里允许被拒的最大帧数（-1=不检查）')
     ap.add_argument('--entry',default='0x14c8'); ap.add_argument('--accept',default='0x1548'); ap.add_argument('--reject',default='0x15d8')
     a=ap.parse_args(); ENTRY,ACC,REJ=(int(x,0) for x in (a.entry,a.accept,a.reject))
     ko=open(a.ko,'rb').read(); off,sz=sections(ko)['.text']
@@ -81,7 +82,7 @@ def main():
             if random.random()<0.4: i,j=random.sample(range(1,5),2); v[j]=v[i]
             r.append(v)
         sets['random']=r
-    ref=RULES[a.rule]; mism=0; maxn=0
+    ref=RULES[a.rule]; mism=0; maxn=0; dbg_rej=0
     for name,frames in sets.items():
         acc=rej=0; rej_samples=[]
         for v in frames:
@@ -90,7 +91,10 @@ def main():
             if ref and ref(v)!=g:
                 mism+=1
                 if mism<=10: print('MISMATCH',name,[hex(x) for x in v],'emu=',g)
+        if 'mcu_debug' in name: dbg_rej+=rej
         print(f'{name}: frames={len(frames)} reject={rej} accept={acc}' + (f'   e.g. reject: {rej_samples[:3]}' if 'debug' in name and rej else ''))
     print(f'mismatches={mism} mem_writes={len(writes)} max_insns/frame={maxn}')
-    sys.exit(1 if mism or writes else 0)
+    over = a.max_debug_reject>=0 and dbg_rej>a.max_debug_reject
+    if over: print(f'FAIL: mcu_debug 真实正常帧被拒 {dbg_rej} 帧 > 允许上限 {a.max_debug_reject}（规则开始误杀）')
+    sys.exit(1 if mism or writes or over else 0)
 if __name__=='__main__': main()

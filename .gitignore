@@ -18,3 +18,8 @@ logs/**/dmesg_stream.log.gz
 logs/**/dmesg.log
 # 原始对话导出：含个人闲聊与内网地址
 docs/journal/*-dialogue.md
+
+# 构建产物（可由 tools/deploy/build_bundle.py 从源码确定性复现；发布版在 GitHub Release）
+build/
+# deploy.sh 每次执行时的 dmesg 采集（本地证据，不入库）
+logs/deploy/

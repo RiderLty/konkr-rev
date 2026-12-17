@@ -17,7 +17,7 @@
 | **v3** | 31 条指令**原地**替换 0x14c8–0x1547 的原循环 | 同 v2（实现上把 0xffff 也当成可忽略值） | ✅ 稳定，幽灵键被拦。❌ 误杀：**右摇杆 45° 推满时 z=rz=0x5a81 是合法的**，被连续丢帧，整个手柄冻结（日志 620.38s 丢 12 帧、624.5s 丢约 20 帧） |
 | **v3.1** ✅ 在用 | 32 条指令原地替换，拒绝时直接 `b.eq 0x15d8` | ① 6 个数据字中任一个等于 `0x4159/0x414e/0x454f`；② 左摇杆 x/y 与右摇杆 z/rz **跨摇杆**相等，且该值的 \|v\| ∉ {0, 0x7fff}，并且 \|v\| 不在 0x5a00–0x5aff（斜推满） | ✅ 实测：拦下 5 次魔数帧、4 次跨摇杆错位帧（其中 1 帧是两根摇杆同向推满导致的误杀，只丢 1 帧，4ms）；没有出现连续丢帧 |
 
-各版本的源码、地址、sha256 见 `patches/tc_mcu_joystick/*/README.md`。
+各版本的源码、地址、sha256 见 `kmods/tc_mcu_joystick/ghostfix/*/`（`patch.conf` + `README.md`）。多补丁叠加、部署、回滚体系见 [docs/08](08-deploy-and-profiles.md)。
 
 ## v2 死机复盘（重要）
 
@@ -45,27 +45,30 @@
 tools/adb-connect.sh <端口>
 tools/capture/start-capture.sh $(date +%F)-<课题>
 
-# 1. 构建（5 项静态检查）
-python3 -I tools/module/build_patch.py --ko firmware/stock/vendor_dlkm/tc_mcu_joystick.ko \
-  --stub patches/tc_mcu_joystick/<版本>/stub.s --start 0x14c8 --end 0x1548 --out firmware/built/<名字>.ko
+# 1. 写 kmods/tc_mcu_joystick/<关注点>/<版本>/{stub.s,patch.conf}，构建（5 项静态检查 + 复现校验 + 仿真）
+python3 -I tools/module/kmod_build.py --module kmods/tc_mcu_joystick --patch <关注点>=<版本> --no-stamp --out /tmp/<名字>.ko
+#   首次构建把输出的 sha256 填进 patch.conf 的 STANDALONE_SHA256
 
 # 2. 仿真回测（必须 mismatches=0）
-/tmp/uc-venv/bin/python -I tools/module/emulate_readdata.py --ko firmware/built/<名字>.ko --rule <v3|v3.1|新规则> \
+/tmp/uc-venv/bin/python -I tools/module/emulate_readdata.py --ko /tmp/<名字>.ko --rule <v3|v3.1|新规则> \
   --log logs/2026-12-17-ghost-input/dmesg_stream.mcu.log.gz --log logs/2026-12-17-ghost-input/dmesg_v3.log --random 30000
 #   重点看 "[mcu_debug 正常帧]" 那一行的 reject 数 = 真实帧里的误杀（v3.1 是 2，正好是 2 个幽灵帧）
 #   新规则要先在 emulate_readdata.py 的 RULES 里加上 Python 参考实现
 
-# 3. 告诉用户风险和回滚方法，得到同意后：
-tools/module/swap-module.sh firmware/built/<名字>.ko
+# 3. 新建 profiles/<实验名>.conf，预检；告诉用户风险和回滚方法，得到同意后部署：
+tools/deploy/deploy.sh <实验名> check
+tools/deploy/deploy.sh <实验名>
 
 # 4. 用户实际使用后：
 python3 -I tools/analysis/classify_invalid.py logs/<会话>/dmesg.log --from <加载时的 dmesg 时间>
 #   出现"连续>=3帧的run"就要警惕误杀；看 |L| |R| 判断真假（错位复制的值往往让向量长度明显超过 32767）
 
 # 回滚
-tools/module/rollback.sh   # 或重启
+tools/deploy/deploy.sh revert   # 或重启；应急：tools/module/rollback.sh
 ```
 
 ## 开机自动加载（未做，见 docs/07）
+
+现在重启后要执行一次 `tools/deploy/deploy.sh daily`（或在设备上执行 `sh /data/local/tmp/konkr/konkr.sh apply`）。`konkr.sh apply` 可以重入，将来开机自启只需要调用它。
 
 思路：利用开机后系统自己会调用 xsu，或者利用某个会自启的 App，在开机完成后执行 swap 流程。注意要等 `sys.boot_completed=1` 并且亮屏之后再操作，同时保留"insmod 失败就加载原厂模块"的回退。
