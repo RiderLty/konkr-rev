@@ -40,6 +40,13 @@ for pair in "v1:firmware/built/tc_mcu_joystick_v1.ko" "v3:firmware/built/tc_mcu_
     && ok "patch.conf($v) 与入库的历史产物 ${pair#*:} 一致" || bad "patch.conf($v) 与 ${pair#*:} 不一致"
 done
 
+printf '\n[多补丁叠加]\n'
+expect "ghostfix=v3.1 + keepdev=v1 叠成一个 .ko" ok --module "$MOD" --patch ghostfix=v3.1 --patch keepdev=v1 --no-stamp
+: > "$T/out"
+[ "$(cmp -l "$ROOT/firmware/stock/vendor_dlkm/tc_mcu_joystick.ko" "$T/x.ko" | wc -l | tr -d ' ')" -gt 4 ] \
+  && cmp -s <(dd if="$T/x.ko" bs=1 skip=$((0x45f4+0x167c)) count=4 2>/dev/null | xxd -p) <(echo 0e000014) \
+  && ok "  └ 0x167c 是 b 0x16b4（0e000014）" || bad "  └ 0x167c 应为 b 0x16b4"
+
 printf '\n[盖章]\n'
 expect "ghostfix=v3.1 盖章构建" ok --module "$MOD" --patch ghostfix=v3.1 --json "$T/a.json"
 cp "$T/x.ko" "$T/a.ko"
