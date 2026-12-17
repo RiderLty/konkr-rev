@@ -12,11 +12,12 @@
 | 课题 | 状态 | 文档 |
 |---|---|---|
 | 手柄"幽灵按键"（自己乱按 7 个键、Steam 菜单被呼出） | ✅ **根因已定位**：SPI 读帧错位，key 槽读到包头魔数 `0x454F`；原厂驱动去重检查有漏洞 | [docs/03](docs/03-ghost-input-investigation.md) |
-| 驱动热补丁 | ✅ **v3.1 在用（仅内存，重启即恢复原厂）**；实测幽灵键归零、斜推摇杆不误杀。设备上当前是 profile `daily`（Release `v20261217-110246`，build-id `5b419631…`） | [docs/05](docs/05-kernel-module-hotpatch.md) |
+| 驱动热补丁 | ✅ **v3.1 在用（仅内存，重启即恢复原厂）**；实测幽灵键归零、斜推摇杆不误杀。设备上当前是 profile `daily`（ghostfix=v3.1 + keepdev=v1，build-id `72d85bcf…`，Release 见 journal） | [docs/05](docs/05-kernel-module-hotpatch.md) |
 | 部署体系（kmods/features/profiles → bundle，一键 apply/revert，可重入，CI 可复现构建） | ✅ 2026-12-17 建成并完成真机验证（含失败自动回滚、adb 断线、并发） | [docs/08](docs/08-deploy-and-profiles.md) |
 | 免 root 执行 root 命令 | ✅ 厂商后门 `/product/bin/xsu '<cmd>'`（uid=0） | [docs/01](docs/01-access-adb-root.md) |
 | 手柄全链路（MCU→SPI→驱动→evdev→Android→DroidDeck/Steam） | ✅ 已梳理 | [docs/02](docs/02-controller-pipeline.md) |
 | `tc_mcu_joystick.ko` 逆向 | ✅ 关键函数/地址/缓冲布局已标注 | [docs/04](docs/04-tc_mcu_joystick-reverse.md) |
+| 息屏不注销手柄（亮屏后设备 ID 不变，上层不再看到断开重连） | ✅ keepdev v1，1 条指令，已合进 daily | [keepdev](kmods/tc_mcu_joystick/keepdev/README.md) |
 | 虚拟 DS5 手柄 + 机身六轴（Moonlight 陀螺仪） | 📝 调研完成、暂缓：IMU 链路、UHID/hid-playstation、不创建原手柄的三条路线 | [docs/09](docs/09-ds5-and-raw-mcu-data.md) |
 | 手柄回报率 250Hz → 1000Hz | 📝 已分析未实施（改 1 条指令即可试） | [docs/06](docs/06-report-rate.md) |
 | 开机自动加载补丁驱动 | ⏳ 未做（重启后手动 `deploy.sh daily@latest`，或在设备上 `sh /data/local/tmp/konkr/konkr.sh apply`） | [docs/07](docs/07-ideas-and-todo.md) |

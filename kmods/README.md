@@ -14,3 +14,4 @@ kmods/<模块>/<关注点>/<版本>/         patch.conf + stub.s + README.md
 | 模块 | 关注点 | 当前推荐 | 说明 |
 |---|---|---|---|
 | `tc_mcu_joystick` | `ghostfix` | `v3.1` | 内置手柄 SPI 驱动：拦截幽灵按键帧 |
+| `tc_mcu_joystick` | `keepdev` | `v1` | 息屏时不注销手柄，亮屏后设备不变 |

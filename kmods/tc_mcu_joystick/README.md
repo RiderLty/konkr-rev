@@ -9,7 +9,7 @@
 | 关注点 | 改动区间 | 版本 | 说明 |
 |---|---|---|---|
 | [`ghostfix/`](ghostfix/) | `.text [0x14c8,0x1548)` | v1 / v2-CRASHED / v3 / **v3.1** | 幽灵按键：拦截 key 槽读到包头魔数、左右摇杆错位等坏帧 |
-| [`keepdev/`](keepdev/) | `.text [0x167c,0x1680)` | v1（实验） | 息屏时不注销手柄输入设备，亮屏后设备不变 |
+| [`keepdev/`](keepdev/) | `.text [0x167c,0x1680)` | **v1** | 息屏时不注销手柄输入设备，亮屏后设备不变 |
 | （候选）report-rate | `0xf6c` 一条指令 | — | 250Hz → 1000Hz，见 docs/06。和 ghostfix 区间不重叠，可以叠在同一个 .ko 里 |
 
 ## hooks.sh（设备端，由 konkr.sh 在 root 下 source）
