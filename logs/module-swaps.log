@@ -154,3 +154,10 @@ KONKR_RESULT=OK
 · tc_mcu_joystick 已是目标版本 [ghostfix=v3.1] build-id 5b419631c870，跳过（未触碰模块）
 === 结束：OK，用时 1s
 KONKR_RESULT=OK
+
+=== 2026-12-17 12:37:01 deploy.sh apply   device=adb  target=/Users/lty/projects/konkr-rev/build/releases/v20261217-123233/konkr-exp-keepdev.tar.gz
+=== apply  profile=exp-keepdev  bundle git=12a9dfa9660d 构建于 2026-12-17 12:29:02
+· tc_mcu_joystick: 当前 原厂 build-id 159e76b11508 → 目标 [ghostfix=v3.1 keepdev=v1]（手柄断开约 6 秒，屏幕灭一下再亮）
+✓ tc_mcu_joystick 已加载补丁版：input_mode=dpad(1) id=4001:0428 debug=0
+=== 结束：OK，用时 6s
+KONKR_RESULT=OK
