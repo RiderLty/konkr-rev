@@ -239,4 +239,12 @@ CI 失败时不会生成 Release，标签保留作记录；修好以后重新发
 | j | 从 selftest 切到 daily（不再包含 example-noop） | 先用旧 bundle `forget example-noop` 撤销功能，再替换；模块已是目标版本 → 跳过 ✅ |
 | k | `deploy.sh build/konkr-daily.tar.gz check`；篡改 tar 里的 manifest | 前者通过；后者在上位机就被 SHA256SUMS 拦下，什么都没推 ✅ |
 
-最终状态：设备上是 **profile `daily`（ghostfix=v3.1，build-id `5b419631…`）**，重启后需要重新 apply。
+### Release 流程真机验证（同日 10:45–11:06）
+
+| # | 场景 | 结果 |
+|---|---|---|
+| l | `release.sh --deploy daily`：打标签 → CI（shellcheck、lint、konkr.sh 测试 mksh/dash 各 44 项、构建期 26 项、构建、可复现性）→ 发布 → 下载 → 与 Release 的 SHA256SUMS 核对 → 推送并逐文件校验 → apply | ✅ 全链路打通（`v20261217-110246`） |
+| m | 用 `v20261217-105402` 做真机往返 | ❌→✅ **revert 和 apply 都因自检失败自动回滚到原厂**（保护按设计生效）。根因：hooks.sh 为迁就模拟环境加的 sed 规则在真机上把数字打印了两次。模拟环境改为按真机格式返回，先复现、再修复，见 journal |
+| n | 用 `v20261217-110246` 做真机往返：apply（原厂→补丁）→ revert → apply → 再 apply | ✅ 每次换模块 9s；最后一次跳过 |
+
+最终状态：设备上是 **profile `daily`（Release `v20261217-110246`，ghostfix=v3.1，build-id `5b419631…`）**，重启后需要重新 apply（`deploy.sh daily@latest`）。

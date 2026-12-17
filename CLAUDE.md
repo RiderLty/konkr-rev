@@ -71,6 +71,7 @@ tools/xsu.sh 'dmesg | grep mcu_joystick | tail'
 - **时钟陷阱**：`dmesg`/`getevent` 用的是 CLOCK_MONOTONIC，不含休眠时间；`/proc/uptime` 含休眠时间。设备睡过一次后两者就不一致了，按时间过滤日志时要用 dmesg 自身的时间。
 - 设备息屏一段时间后 WiFi 会休眠、ADB 会掉线，后台采集随之退出。这不是死机。判断标准：dmesg 最后几行是正常的 `Screen is off` → `suspend`；重连后 uptime 是连续的。
 - 新加载的手柄驱动默认 `xpad(0)` 模式，并且要等一次亮屏事件才会初始化输入设备，所以需要执行 `input keyevent 26` 两次，再写 `mcu_input_mode=1`。`kmods/tc_mcu_joystick/hooks.sh` 已经处理了这一步。
+- **息屏时驱动会注销手柄输入设备**（dmesg：`suspend with input mode 1` → `dpad deinitialized`；亮屏后重新注册，`input` 编号会 +2）。所以息屏时 `getevent` 看不到 `AYANEO Controller` 是正常的，判断手柄是否正常之前，先看 `dumpsys power | grep mWakefulness` 是否为 Awake。
 - 经 xsu 执行时退出码传不回来（总是 0），脚本结果以输出为准（konkr.sh 的 `KONKR_RESULT=` 行）。
 - 脚本里中文全角标点紧跟变量时要写 `${VAR}（`，否则 bash 会把多字节字符当成变量名的一部分。
 

@@ -127,3 +127,30 @@ KONKR_RESULT=FAIL
 内核模块步骤失败，跳过运行期功能
 === 结束：FAIL，用时 18s
 KONKR_RESULT=FAIL
+
+=== 2026-12-17 11:05:23 deploy.sh apply   device=adb  target=/Users/lty/projects/konkr-rev/build/releases/v20261217-110246/konkr-daily.tar.gz
+=== apply  profile=daily  bundle git=6e42f582e210 构建于 2026-12-17 11:00:18
+· tc_mcu_joystick: 当前 原厂 build-id 159e76b11508 → 目标 [ghostfix=v3.1]（手柄断开约 6 秒，屏幕灭一下再亮）
+✓ tc_mcu_joystick 已加载补丁版：input_mode=dpad(1) id=4001:0428 debug=0
+=== 结束：OK，用时 9s
+KONKR_RESULT=OK
+
+=== 2026-12-17 11:05:41 deploy.sh revert   device=adb  target=revert
+=== revert  profile=daily  bundle git=6e42f582e210 构建于 2026-12-17 11:00:18
+· tc_mcu_joystick: 当前 补丁版 [ghostfix=v3.1] build-id 5b419631c870 → 原厂
+✓ tc_mcu_joystick 已恢复原厂：input_mode=dpad(1) id=4001:0428 debug=0
+=== 结束：OK，用时 9s
+KONKR_RESULT=OK
+
+=== 2026-12-17 11:05:55 deploy.sh apply   device=adb  target=/Users/lty/projects/konkr-rev/build/releases/v20261217-110246/konkr-daily.tar.gz
+=== apply  profile=daily  bundle git=6e42f582e210 构建于 2026-12-17 11:00:18
+· tc_mcu_joystick: 当前 原厂 build-id 159e76b11508 → 目标 [ghostfix=v3.1]（手柄断开约 6 秒，屏幕灭一下再亮）
+✓ tc_mcu_joystick 已加载补丁版：input_mode=dpad(1) id=4001:0428 debug=0
+=== 结束：OK，用时 9s
+KONKR_RESULT=OK
+
+=== 2026-12-17 11:06:11 deploy.sh apply   device=adb  target=/Users/lty/projects/konkr-rev/build/releases/v20261217-110246/konkr-daily.tar.gz
+=== apply  profile=daily  bundle git=6e42f582e210 构建于 2026-12-17 11:00:18
+· tc_mcu_joystick 已是目标版本 [ghostfix=v3.1] build-id 5b419631c870，跳过（未触碰模块）
+=== 结束：OK，用时 1s
+KONKR_RESULT=OK
