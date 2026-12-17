@@ -41,7 +41,7 @@
 ## 结束状态
 
 设备上是 profile **daily**（ghostfix=v3.1 盖章版，build-id `5b419631…`），bundle 在 `/data/local/tmp/konkr/`。重启后执行 `tools/deploy/deploy.sh daily` 或 `sh /data/local/tmp/konkr/konkr.sh apply`。
-旧的手工测试文件（`/data/local/tmp/tc_mcu_joystick_*.ko`、`dm.sh`、`dmesg_last`）还留在设备上，没删（等用户确认）。
+旧的手工测试文件（`/data/local/tmp/tc_mcu_joystick_*.ko`、`dm.sh`、`dmesg_last`）11:10 经用户同意已删除；`/data/local/tmp` 下只剩 `konkr/` 和不属于我们的文件。
 
 ## 追加：Release 约定与自动化测试（同日 10:30 后）
 

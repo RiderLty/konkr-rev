@@ -96,7 +96,7 @@ python3 -I tools/module/kmod_build.py --module kmods/tc_mcu_joystick --patch gho
 
 - **回滚用的「黄金副本」就是只读分区里的原厂模块** `/vendor_dlkm/lib/modules/tc_mcu_joystick.ko`。不需要在设备上另存备份，它不可能被我们写坏。
 - 设备上**只放部署产物**，源码、历史版本、日志都留在仓库。
-- `/data/local/tmp` 下其他东西（`dalvik-cache`、`droiddeck-reservations`、`dsh_audio_mute`、`touch_forwarder_arm64` 等）**不是我们的**，不要动。2026-12-17 之前手工测试留下的 `tc_mcu_joystick_*.ko`、`dm.sh`、`dmesg_last` 是我们的，可以删。
+- `/data/local/tmp` 下其他东西（`dalvik-cache`、`droiddeck-reservations`、`dsh_audio_mute`、`touch_forwarder_arm64` 等）**不是我们的**，不要动。2026-12-17 手工测试阶段留下的 `tc_mcu_joystick_*.ko`、`dm.sh`、`dmesg_last` 已于当天删除。
 
 ### konkr.sh 命令
 
