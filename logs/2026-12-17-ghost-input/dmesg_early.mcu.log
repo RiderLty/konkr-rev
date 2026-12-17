@@ -1,0 +1,15 @@
+[Wed Dec 16 23:53:24 2026] [  T918] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[Wed Dec 16 23:53:34 2026] [  T918] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[Wed Dec 16 23:53:51 2026] [   T78] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[Wed Dec 16 23:54:20 2026] [   T78] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[Wed Dec 16 23:57:07 2026] [  T151] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[Wed Dec 16 23:57:13 2026] [  T918] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[Wed Dec 16 23:57:30 2026] [  T918] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[Wed Dec 16 23:57:38 2026] [ T2949] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[Wed Dec 16 23:57:38 2026] [T14638] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=255, right=255
+[Wed Dec 16 23:57:38 2026] [    C1] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[Wed Dec 16 23:57:38 2026] [T14638] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[Wed Dec 16 23:57:38 2026] [ T2949] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[Wed Dec 16 23:57:38 2026] [  T131] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=255, right=255
+[Wed Dec 16 23:57:38 2026] [    C5] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[Wed Dec 16 23:57:38 2026] [  T131] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0

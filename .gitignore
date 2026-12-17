@@ -1,0 +1,20 @@
+.device
+.DS_Store
+__pycache__/
+*.pyc
+logs/**/.pids
+
+# ===== 以下为含隐私的原始资料，仅本地保留，不进公开仓库 =====
+# logcat 全量日志：含已装应用清单、账号同步、进程活动等系统记录
+logs/**/logcat.log.gz
+# dumpsys 快照与故障截图：含窗口标题、应用列表、游戏画面
+logs/**/snapshots/
+logs/**/baseline_*.txt
+# 每秒焦点轮询：等于应用使用记录
+logs/**/state.log.gz
+# 未过滤的内核日志：含 WiFi 驱动的 AP BSSID、音频/背光等无关噪声
+# （公开版是同目录下只保留手柄驱动行的 *.mcu.log*）
+logs/**/dmesg_stream.log.gz
+logs/**/dmesg.log
+# 原始对话导出：含个人闲聊与内网地址
+docs/journal/*-dialogue.md

@@ -1,0 +1,392 @@
+[  109.461367] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  111.397626] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  119.457379] mcu_joystick spi0.0: Head check failed: 0x0057 0x414e 0x454f
+[  120.281262] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  132.017578] mcu_joystick spi0.0: Head check failed: 0x0058 0x4159 0x454f
+[  133.821520] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  136.701343] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  137.369270] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  146.189517] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  149.033834] mcu_joystick spi0.0: Head check failed: 0x0053 0x414e 0x454f
+[  153.669469] mcu_joystick spi0.0: Head check failed: 0x0053 0x414e 0x454f
+[  154.817433] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  155.141397] mcu_joystick spi0.0: Head check failed: 0x0054 0x4159 0x454f
+[  155.153371] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  157.957419] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  160.229353] mcu_joystick spi0.0: Head check failed: 0x0053 0x414e 0x454f
+[  164.113355] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  165.625334] mcu_joystick spi0.0: Head check failed: 0x00ff 0x4159 0x454f
+[  167.497299] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  169.745369] mcu_joystick spi0.0: Head check failed: 0x0077 0x414e 0x454f
+[  179.661270] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  184.321359] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  198.625376] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  199.265315] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  206.269402] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  208.985259] mcu_joystick spi0.0: Head check failed: 0x0047 0x414e 0x454f
+[  222.669273] mcu_joystick spi0.0: Head check failed: 0x0047 0x4159 0x454f
+[  224.301403] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  229.323028] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  229.323060] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=255, right=255
+[  229.352370] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  229.352388] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  231.557389] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  235.433276] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  425.433366] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  425.633375] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  463.961338] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  512.397384] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  545.998467] mcu_joystick spi0.0: Screen is off
+[  546.012454] mcu_joystick spi0.0: suspend with input mode 1
+[  546.012931] mcu_joystick spi0.0: Haptic ff deinitialized
+[  546.013249] mcu_joystick spi0.0: dpad deinitialized
+[  546.907526] mcu_joystick spi0.0: Screen is on
+[  546.907544] mcu_joystick spi0.0: resume with input mode 1
+[  547.560476] input: AYANEO Controller as /devices/virtual/input/input12
+[  547.560505] mcu_joystick spi0.0: Using AYANEO Controller (vid:pid=4001:0428)
+[  547.561108] mcu_joystick spi0.0: Head check:  0x000000
+[  547.561311] mcu_joystick spi0.0: aya_haptic ff initialized: vid:pid=4001:0428
+[  547.561312] mcu_joystick spi0.0: Set irq rate to 0 for input mode 1
+[  549.045772] mcu_joystick spi0.0: Screen is off
+[  549.060541] mcu_joystick spi0.0: suspend with input mode 1
+[  549.060995] mcu_joystick spi0.0: Haptic ff deinitialized
+[  549.062442] mcu_joystick spi0.0: dpad deinitialized
+[  550.371837] mcu_joystick spi0.0: Screen is on
+[  550.371855] mcu_joystick spi0.0: resume with input mode 1
+[  551.048466] input: AYANEO Controller as /devices/virtual/input/input14
+[  551.048487] mcu_joystick spi0.0: Using AYANEO Controller (vid:pid=4001:0428)
+[  551.049275] mcu_joystick spi0.0: Head check:  0x000000
+[  551.049362] mcu_joystick spi0.0: aya_haptic ff initialized: vid:pid=4001:0428
+[  551.049363] mcu_joystick spi0.0: Set irq rate to 0 for input mode 1
+[  560.336367] mcu_joystick spi0.0: suspend with input mode 1
+[  560.336749] mcu_joystick spi0.0: Haptic ff deinitialized
+[  560.336953] mcu_joystick spi0.0: dpad deinitialized
+[  560.347021] SPI driver mcu_joystick has no spi_device_id for mcu,joystick
+[  560.347594] mcu_joystick_parse_panel find drm_panel successfully
+[  560.347653] mcu_joystick spi0.0: supply vcc not found, using dummy regulator
+[  560.347659] of_get_named_gpiod_flags: parsed 'irq-gpio' property of node '/soc/qcom,qupv3_1_geni_se@ac0000/spi@a84000/mcu_joystick@0[0]' - status (0)
+[  560.347665] of_get_named_gpiod_flags: parsed 'power-gpio' property of node '/soc/qcom,qupv3_1_geni_se@ac0000/spi@a84000/mcu_joystick@0[0]' - status (0)
+[  560.347667] of_get_named_gpiod_flags: parsed 'en-gpio' property of node '/soc/qcom,qupv3_1_geni_se@ac0000/spi@a84000/mcu_joystick@0[0]' - status (0)
+[  560.347670] mcu_joystick spi0.0: Failed to get trigger mode, ret=-22
+[  560.347670] mcu_joystick spi0.0: Event trigger mode: poll
+[  560.347726] mcu_joystick spi0.0: spi max_speed_hz: 5000000
+[  560.347842] mcu_joystick spi0.0: mcu_joystick_probe ok
+[  561.288043] mcu_joystick spi0.0: Screen is off
+[  562.447362] mcu_joystick spi0.0: Screen is on
+[  562.447406] mcu_joystick spi0.0: resume with input mode 0
+[  563.112486] mcu_joystick spi0.0: Using Microsoft X-Box 360 pad (vid:pid=045e:028e, mapping=0, xtype=1)
+[  563.113082] mcu_joystick spi0.0: Head check:  0x000000
+[  563.113158] mcu_joystick spi0.0: aya_haptic ff initialized: vid:pid=045e:028e
+[  563.113159] mcu_joystick spi0.0: Set irq rate to 0 for input mode 0
+[  564.091179] mcu_joystick spi0.0: Input mode changed from:0 to: 1
+[  564.091459] mcu_joystick spi0.0: Haptic ff deinitialized
+[  564.091913] mcu_joystick spi0.0: xpad deinitialized
+[  564.091915] mcu_joystick spi0.0: Set irq rate to 0 for input mode 1
+[  564.092207] input: AYANEO Controller as /devices/virtual/input/input18
+[  564.092235] mcu_joystick spi0.0: Using AYANEO Controller (vid:pid=4001:0428)
+[  564.092275] mcu_joystick spi0.0: aya_haptic ff initialized: vid:pid=4001:0428
+[  602.089358] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  620.381412] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.385752] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.389392] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.393654] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.397434] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.401677] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.405397] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.409651] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.413395] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.417762] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.421400] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  620.425575] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x5a81 0x5a81 0x0000
+[  621.253631] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  622.457344] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0xfdbc 0x0000
+[  622.581433] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0xfe3d 0x0000
+[  624.509912] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0070 0x5a81 0x5a81 0x0000
+[  624.513381] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0187 0x5a81 0x5a81 0x0000
+[  624.517613] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x022e 0x5a81 0x5a81 0x0000
+[  624.521385] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x022e 0x5a81 0x5a81 0x0000
+[  624.525733] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x022e 0x5a81 0x5a81 0x0000
+[  624.529363] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0265 0x5a81 0x5a81 0x0000
+[  624.537520] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0493 0x5a81 0x5a81 0x0000
+[  624.541934] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x05e1 0x5a81 0x5a81 0x0000
+[  624.545398] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x08ed 0x5a81 0x5a81 0x0000
+[  624.549598] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0a73 0x5a81 0x5a81 0x0000
+[  624.553511] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0ca1 0x5a81 0x5a81 0x0000
+[  624.557447] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x10c3 0x5a81 0x5a81 0x0000
+[  624.561730] mcu_joystick spi0.0: data invalid: 0x0000 0xfe34 0x174b 0x5a81 0x5a81 0x0000
+[  624.565406] mcu_joystick spi0.0: data invalid: 0x0000 0xfa6c 0x2070 0x5a81 0x5a81 0x0000
+[  624.569853] mcu_joystick spi0.0: data invalid: 0x0000 0xf676 0x2bf9 0x5a81 0x5a81 0x0000
+[  624.573466] mcu_joystick spi0.0: data invalid: 0x0000 0xf338 0x38d1 0x5a81 0x5a81 0x0000
+[  624.577966] mcu_joystick spi0.0: data invalid: 0x0000 0xf085 0x487d 0x5a81 0x5a81 0x0000
+[  624.585809] mcu_joystick spi0.0: data invalid: 0x0000 0xee00 0x5ac6 0x5a81 0x5a81 0x0000
+[  624.589346] mcu_joystick spi0.0: data invalid: 0x0000 0xec6f 0x7e7d 0x5a81 0x5a81 0x0000
+[  624.593908] mcu_joystick spi0.0: data invalid: 0x0000 0xec16 0x7e6f 0x5a81 0x5a81 0x0000
+[  624.597528] mcu_joystick spi0.0: data invalid: 0x0000 0xec16 0x7e6f 0x5a81 0x5a81 0x0000
+[  624.601380] mcu_joystick spi0.0: data invalid: 0x0000 0xecf4 0x7e92 0x5a81 0x5a81 0x0000
+[  625.005430] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  625.097515] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  632.065333] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0xfec0 0x0000
+[  633.601629] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  640.613408] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  640.969693] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  641.885692] mcu_joystick spi0.0: data invalid: 0x0000 0xeadd 0xeadd 0x5920 0xff39 0x0000
+[  642.753660] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  645.185615] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  647.485611] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  647.821455] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  650.841459] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  651.029521] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x4159 0x6e0e 0x0000
+[  653.921281] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  657.934898] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  657.934929] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  657.935907] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  657.936077] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  658.033615] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  658.230558] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  658.230601] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  658.293694] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  658.877830] mcu_joystick spi0.0: data invalid: 0x0000 0x36d3 0x36d3 0x73a8 0x0000 0x0000
+[  658.925756] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x18fe 0x0000 0x0000 0x0000
+[  660.602726] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  660.602757] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  660.603283] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  660.603290] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  660.885061] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  660.885115] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  661.920721] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  661.920948] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  661.921060] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  661.921150] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  661.925900] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  662.212164] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  662.212208] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  663.256949] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  663.256977] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  663.257314] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  663.257354] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  663.558567] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  663.558632] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  666.041484] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0x0000 0xff00
+[  666.609789] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  667.617574] mcu_joystick spi0.0: data invalid: 0x0000 0xa378 0xb5a4 0xb5a4 0x0000 0x0000
+[  667.837181] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  667.837195] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  667.837660] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  667.838113] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  668.128970] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  668.129017] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  668.293543] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  670.785601] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0x0000 0xff00
+[  671.672273] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  671.672290] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  671.672871] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  671.672880] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  671.973207] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  671.973260] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  673.245502] mcu_joystick spi0.0: Head check failed: 0x5000 0x4159 0x454f
+[  676.477995] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x8000 0xfba3 0x0000
+[  681.727455] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  681.727482] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  681.728544] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  681.728550] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  682.026817] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  682.026828] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  682.309465] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  684.577743] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  685.426074] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  686.307447] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  686.307459] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  686.308048] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  686.308143] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  686.608166] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  686.608189] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  690.005570] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  690.005583] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  690.006023] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  690.006065] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  690.297465] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  690.297475] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  693.269811] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  695.277847] mcu_joystick spi0.0: Head check failed: 0x00ff 0x4159 0x454f
+[  697.205441] mcu_joystick spi0.0: Head check failed: 0x00ff 0x414e 0x454f
+[  701.827921] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  701.827954] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  701.828571] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  701.828717] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  702.119329] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  702.119380] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  703.065367] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  704.157407] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x81c8 0x81c8 0xeac3
+[  705.226976] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  705.227027] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  705.227682] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  705.227698] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  705.265407] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x922b 0x922b 0x3173
+[  705.518476] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  705.518518] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  707.089477] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  708.821367] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  709.037525] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  709.509643] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x8391 0xec5d 0x0000
+[  710.701696] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  712.170615] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  712.170646] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  712.171067] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  712.171072] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  712.462680] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  712.462727] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  713.201856] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  714.789378] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0x0000 0x0058
+[  721.381361] mcu_joystick spi0.0: Head check failed: 0x00ff 0x4159 0x454f
+[  724.131742] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  724.131768] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  724.132149] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  724.132193] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  724.423767] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  724.423808] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  724.965391] mcu_joystick spi0.0: Head check failed: 0x00ff 0x4159 0x454f
+[  725.889361] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  727.533579] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  732.669856] mcu_joystick spi0.0: Head check failed: 0x00b4 0x414e 0x454f
+[  737.009504] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  741.533970] mcu_joystick spi0.0: data invalid: 0x0000 0x8447 0xdf37 0x78f0 0x78f0 0x29e9
+[  743.789530] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  745.285767] mcu_joystick spi0.0: data invalid: 0x0000 0xd34e 0x8810 0x2cb0 0x8810 0x0000
+[  747.781373] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  750.861860] mcu_joystick spi0.0: data invalid: 0x0000 0xb650 0xb650 0x7fff 0x0316 0x0000
+[  752.017510] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  752.109618] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  752.489515] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  753.381540] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  753.777714] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  754.449445] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x258e 0x8414 0x2009 0x0000
+[  755.129328] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x04a5 0x0000 0xfe2e 0x0000
+[  756.421322] mcu_joystick spi0.0: data invalid: 0x0000 0xf6ed 0x7fac 0x090f 0x7fac 0x0000
+[  758.873478] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  761.645569] mcu_joystick spi0.0: data invalid: 0x0000 0x87bd 0x2bd1 0x7ee4 0x7ee4 0x10c2
+[  766.605562] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  772.517664] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  775.225361] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  776.441547] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0xfe5d 0x0000
+[  780.129466] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  781.097579] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  788.133675] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  796.385946] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  823.789626] mcu_joystick spi0.0: data invalid: 0x0000 0x748d 0x748d 0xfa26 0xff17 0x0000
+[  824.041485] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  825.121367] mcu_joystick spi0.0: data invalid: 0x0000 0x3b70 0x8ea5 0x8ea5 0x75fd 0x0000
+[  826.753564] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0xa95e 0xa95e 0xa5d1
+[  829.845625] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  830.661739] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  830.661855] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  830.662123] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  830.662180] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  830.953354] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  830.953367] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  831.409789] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x7fff 0xb343 0x63ff 0x0000
+[  835.877838] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  839.901762] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x7a8f 0x7a8f 0xdb18
+[  842.328202] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  842.328233] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  842.328709] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  842.328765] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  842.620176] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  842.620217] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  845.413326] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  855.217528] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0x0000 0xff00
+[  862.401644] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  863.997391] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  868.357378] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  872.813488] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x7de4 0xffac 0x0000 0x0000
+[  872.889410] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  873.741652] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  875.169801] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  880.393518] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  881.533582] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  881.749537] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x76ed 0x0000 0x0000 0x0000
+[  883.824857] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  883.824874] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  883.825698] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  883.826629] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  884.115573] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  884.115632] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  887.613460] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  887.613559] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  887.613847] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  887.613910] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  887.905531] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  887.905577] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  888.137576] mcu_joystick spi0.0: data invalid: 0x0000 0x0000 0x0000 0x57ed 0x57ed 0x57ff
+[  888.823659] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  888.823733] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  888.823984] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  888.823993] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  889.114665] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  889.114676] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  890.241487] mcu_joystick spi0.0: data invalid: 0x0000 0x5107 0x5107 0x61eb 0x0c1f 0x0000
+[  891.105367] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  899.437388] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  899.490367] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  899.490393] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  899.490856] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  899.490876] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  899.790723] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  899.790760] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  899.929452] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x7fff 0x0000 0x0000 0x0000
+[  900.981491] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x26c4 0x0000 0x4ce8 0x0000
+[  902.953657] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  902.953670] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  902.954026] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  902.954070] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  903.245907] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  903.245955] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  904.282239] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  904.282322] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  904.282597] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  904.282656] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  904.583033] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  904.583044] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  904.693598] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  904.813348] mcu_joystick spi0.0: Head check failed: 0x4159 0x4159 0x414e
+[  906.849642] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  907.001342] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  907.001659] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  907.002084] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  907.002096] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  907.292680] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  907.292772] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  907.553506] mcu_joystick spi0.0: Head check failed: 0x4159 0x414e 0x414e
+[  910.952811] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  910.952980] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  910.953483] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  910.954097] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  911.097340] mcu_joystick spi0.0: data invalid: 0x0000 0x2a62 0x2a62 0x78c6 0x48b9 0x0000
+[  911.244561] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  911.244609] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  911.733461] mcu_joystick spi0.0: data invalid: 0x0000 0x0df2 0x0779 0x9a9b 0x9a9b 0x4c2d
+[  912.385584] mcu_joystick spi0.0: data invalid: 0x0000 0xffdc 0xffdc 0x8000 0x8b71 0x0000
+[  912.937483] mcu_joystick spi0.0: data invalid: 0x0000 0x36e6 0x36e6 0x8ff4 0xae00 0x0000
+[  913.652940] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  913.652954] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  913.653361] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  913.654069] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  913.936193] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  913.936247] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  916.401718] mcu_joystick spi0.0: data invalid: 0x0000 0x27a3 0x79b4 0x79b4 0xfe38 0x0000
+[  919.007102] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  919.007230] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  919.007707] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  919.007755] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=127, right=127
+[  919.308401] mcu_joystick spi0.0: mcu_joystick_ff_play: enter
+[  919.308415] mcu_joystick spi0.0: mcu_joystick_ff_report_work: left=0, right=0
+[  921.413366] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  924.089396] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  925.329364] mcu_joystick spi0.0: Head check failed: 0x0000 0x414e 0x454f
+[  926.553445] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0x0000 0x0000
+[  929.721394] mcu_joystick spi0.0: Head check failed: 0x0000 0x4159 0x454f
+[  929.973373] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0x0000 0x0000
+[  931.949467] mcu_joystick spi0.0: data invalid: 0x454f 0x0000 0x0000 0x0000 0x0000 0x0000
+[  935.603158] mcu_joystick spi0.0: Screen is off
+[  935.616379] mcu_joystick spi0.0: suspend with input mode 1
+[  935.616902] mcu_joystick spi0.0: Haptic ff deinitialized
+[  935.617492] mcu_joystick spi0.0: dpad deinitialized

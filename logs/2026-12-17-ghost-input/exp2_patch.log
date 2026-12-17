@@ -1,0 +1,54 @@
+=== swap start 01:11:54
+rmmod=0
+insmod_test=0
+tc_mcu_joystick        57344  0 
+panel_event_notifier    16384  9 tc_mcu_joystick,msm_drm,qti_battery_charger,chipone_tddi,focaltech_fts,ts_touch,ilitek_tddi,qti_amoled_ecm,synaptics_dsx_core_module
+---DMESG
+[ 5473.019808] [Awinic][1-0035]aw_monitor_get_temperature: reg val is 0x002c
+[ 5473.019809] [Awinic][1-0035]aw_monitor_get_temperature: chip temperature = 44
+[ 5473.108575] type=1400 audit(1797441118.717:192874): avc:  denied  { getattr } for  comm="DefaultDispatch" path="/dev/ttyHS1" dev="tmpfs" ino=1057 scontext=u:r:system_app:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[ 5473.110817] type=1400 audit(1797441118.721:192875): avc:  denied  { read } for  comm="IPC:CServiceEng" name="debug" dev="sysfs" ino=37923 scontext=u:r:untrusted_app:s0:c184,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1 app=com.droiddeck.launcher
+[ 5473.110857] type=1400 audit(1797441118.721:192876): avc:  denied  { open } for  comm="IPC:CServiceEng" path="/sys/kernel/debug" dev="sysfs" ino=37923 scontext=u:r:untrusted_app:s0:c184,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=dir permissive=1 app=com.droiddeck.launcher
+[ 5473.149767] type=1400 audit(1797441118.757:192877): avc:  denied  { read } for  comm="mangoapp" name="temp" dev="sysfs" ino=154759 scontext=u:r:untrusted_app:s0:c184,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=com.droiddeck.launcher
+[ 5473.149832] type=1400 audit(1797441118.757:192878): avc:  denied  { open } for  comm="mangoapp" path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/temp" dev="sysfs" ino=154759 scontext=u:r:untrusted_app:s0:c184,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=com.droiddeck.launcher
+[ 5473.401370] audit: audit_lost=175082 audit_rate_limit=5 audit_backlog_limit=64
+[ 5473.401373] audit: rate limit exceeded
+[ 5473.435498] [Awinic][0-0035]aw_monitor_get_voltage: chip voltage is 3887
+[ 5473.435763] [Awinic][0-0035]aw_monitor_get_temperature: reg val is 0x002d
+[ 5473.435764] [Awinic][0-0035]aw_monitor_get_temperature: chip temperature = 45
+=== patch active 01:12:33
+tc_mcu_joystick        57344  0 
+panel_event_notifier    16384  9 tc_mcu_joystick,msm_drm,qti_battery_charger,chipone_tddi,focaltech_fts,ts_touch,ilitek_tddi,qti_amoled_ecm,synaptics_dsx_core_module
+input_mode=dpad(1)
+debug=0
+4001:0428
+=== swap v2 start 01:38:56
+=== swap v3 start 01:48:59
+rmmod=0
+insmod_v3=0
+---STATUS
+tc_mcu_joystick        57344  0 
+panel_event_notifier    16384  9 tc_mcu_joystick,msm_drm,qti
+input_mode=dpad(1)
+4001:0428
+debug=0
+add device 2: /dev/input/event8
+  name:     "AYANEO Controller"
+[  563.113159] mcu_joystick spi0.0: Set irq rate to 0 for input mode 0
+[  564.091179] mcu_joystick spi0.0: Input mode changed from:0 to: 1
+[  564.091459] mcu_joystick spi0.0: Haptic ff deinitialized
+[  564.091913] mcu_joystick spi0.0: xpad deinitialized
+[  564.091915] mcu_joystick spi0.0: Set irq rate to 0 for input mode 1
+[  564.092207] input: AYANEO Controller as /devices/virtual/input/input18
+[  564.092235] mcu_joystick spi0.0: Using AYANEO Controller (vid:pid=4001:0428)
+[  564.092275] mcu_joystick spi0.0: aya_haptic ff initialized: vid:pid=4001:0428
+=== swap v3.1 start 02:00:15
+rmmod=0
+insmod_v31=0
+---STATUS
+tc_mcu_joystick        57344  0 
+input_mode=dpad(1)
+4001:0428
+add device 2: /dev/input/event8
+  name:     "AYANEO Controller"
+1240.87
