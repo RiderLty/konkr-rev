@@ -42,7 +42,7 @@
 
 - 本机临时目录 `~/projects/tmp/aya-diag/` 是第一次排查时的原始现场，内容已经全部归档到这里，**新工作不要再往那里写**。
 - `.device` 文件（当前 ADB 地址）不要提交。
-- **Release**：用户已授权 Agent 随时发布，不用再问。用 `tools/deploy/release.sh`（标签 `v<YYYYMMDD>-<HHMMSS>`）。**设备上正式使用的必须是 Release 产物**（`deploy.sh <profile>@latest`），不要依赖本地构建；本地构建（`deploy.sh <profile>`）只用于发布前调试。CI 里必须有测试：改了 konkr.sh/hooks/构建脚本/补丁要同步补 `tests/`，本机先跑 `tests/run_all.sh`。
+- **Release**：用户已授权 Agent 随时发布，不用再问。用 `tools/deploy/release.sh`（标签 `v<YYYYMMDD>-<HHMMSS>`）。**设备上正式使用的必须是 Release 产物**（`deploy.sh <profile>@latest`），不要依赖本地构建；本地构建（`deploy.sh <profile>`）只用于发布前调试。CI 里必须有测试：改了 konkr.sh/hooks/构建脚本/补丁要同步补 `tests/`，本机先跑 `tests/run_all.sh`。改了 konkr.sh/hooks.sh 的 Release 必须在真机上做一次真正的换模块往返（revert → apply），「跳过」不算验证；模拟环境要按真机格式返回数据，不要为了迁就模拟环境改生产代码（见 tests/README.md 教训）。
 
 ## 3. 标准工作流
 

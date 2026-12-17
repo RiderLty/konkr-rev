@@ -20,8 +20,9 @@ kmod_post_load() {
 }
 
 kmod_verify() {
-  # 读回来是 "input_mode=dpad(1)"（真机）或者裸数字（模拟环境）
-  cur=$(sed -n 's/.*(\([0-9]\)).*/\1/p; s/^\([0-9]\)$/\1/p' "$S/mcu_input_mode" 2>/dev/null)
+  # sysfs 读回来是 "input_mode=dpad(1)"。只认这一种格式（tests/ 的模拟环境也按这个格式返回）。
+  # 2026-12-17 教训：曾为迁就模拟环境加了第二条匹配规则，真机上同一个数字被打印两次（"1\n1"），导致校验永远不通过。
+  cur=$(sed -n 's/.*(\([0-9]\)).*/\1/p' "$S/mcu_input_mode" 2>/dev/null | head -n 1)
   [ "$cur" = "${KMOD_SAVED_MODE:-1}" ] || { echo "输入模式未恢复: $(cat "$S/mcu_input_mode" 2>/dev/null)"; return 1; }
   case "${KMOD_SAVED_MODE:-1}" in
     1) N='"AYANEO Controller"' ;;

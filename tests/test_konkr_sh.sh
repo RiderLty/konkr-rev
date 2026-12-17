@@ -83,13 +83,22 @@ EOF
 cat > "$T/bin/getevent" <<EOF
 #!/bin/sh
 [ -f "$T/no_controller" ] && exit 0
-grep -q '1' "$T/spi/mcu_input_mode" && echo '  name:     "AYANEO Controller"'
-grep -q '^0\$' "$T/spi/mcu_input_mode" && echo '  name:     "Microsoft X-Box 360 pad"'
+grep -q '(1)' "$T/spi/mcu_input_mode" && echo '  name:     "AYANEO Controller"'
+grep -q '(0)' "$T/spi/mcu_input_mode" && echo '  name:     "Microsoft X-Box 360 pad"'
 exit 0
 EOF
 printf '#!/bin/sh\necho "input $*" >> "%s/calls"\n' "$T" > "$T/bin/input"
 printf '#!/bin/sh\ncat "%s/kmsg"\n' "$T" > "$T/bin/dmesg"
-printf '#!/bin/sh\nexit 0\n' > "$T/bin/sleep"
+# sleep 是空操作；顺带模拟真实 sysfs 的读回格式：hooks 往 mcu_input_mode 写裸数字后（紧接着就是 sleep），
+# 内核读回来是 "input_mode=<名字>(N)"。2026-12-17 曾因为模拟环境里读回裸数字，漏掉了一个只在真机上出现的 bug。
+cat > "$T/bin/sleep" <<EOF
+#!/bin/sh
+f="$T/spi/mcu_input_mode"
+case "\$(cat "\$f")" in
+  0) echo 'input_mode=xpad(0)' > "\$f";; 1) echo 'input_mode=dpad(1)' > "\$f";; 2) echo 'input_mode=kbm(2)' > "\$f";;
+esac
+exit 0
+EOF
 chmod +x "$T/bin/"*
 
 export KONKR_T_ROOT=1 KONKR_T_MODULES=$T/modules KONKR_T_SYSMOD=$T/sys KONKR_T_BOOTID=$T/boot_id KONKR_T_SPI=$T/spi
@@ -118,7 +127,7 @@ reset
 run status;  check "status 识别原厂"              '[ "$RES" = OK ] && grep -q "原厂 build-id" "$T/out"'
 run check;   check "check 通过且不动模块"          '[ "$RES" = OK ] && [ $(nswaps) = 0 ]'
 run apply;   check "apply 换成补丁版"              '[ "$RES" = OK ] && [ "$(loaded_bid)" = $PBID ]'
-check "apply 恢复了 dpad 模式"                     'grep -q "^1$" "$T/spi/mcu_input_mode"'
+check "apply 恢复了 dpad 模式"                     'grep -qx "input_mode=dpad(1)" "$T/spi/mcu_input_mode"'
 check "apply 执行了亮屏序列（224/26/26）"          '[ "$(grep -c "^input keyevent" "$T/calls")" = 3 ]'
 check "feature 已生效"                             '[ -f "$B/state.d/example-noop" ]'
 check "state 记录 OK"                              'grep -q "^LAST_RESULT=OK" "$B/state"'
@@ -152,7 +161,7 @@ mv "$B/manifest.x" "$B/manifest"
 section "失败自动回滚原厂"
 reset; head -c 4 /dev/zero > "$B/kmods/$M/$M.ko"; sed -i.b "s/^KMOD_${M}_SHA256=.*/KMOD_${M}_SHA256=$(sha "$B/kmods/$M/$M.ko")/" "$B/manifest"
 run apply;   check "坏 .ko（sha 对得上）→ insmod 失败 → 回滚原厂" '[ "$RES" = FAIL ] && [ "$(loaded_bid)" = $SBID ] && grep -q "已回滚到原厂" "$T/out"'
-check "回滚后手柄模式恢复"                          'grep -q "^1$" "$T/spi/mcu_input_mode"'
+check "回滚后手柄模式恢复"                          'grep -qx "input_mode=dpad(1)" "$T/spi/mcu_input_mode"'
 check "失败时跳过功能"                              '[ ! -f "$B/state.d/example-noop" ]'
 check "state 记录 FAIL"                             'grep -q "^LAST_RESULT=FAIL" "$B/state"'
 reset; sed -i.b "s/^KMOD_${M}_BUILDID=.*/KMOD_${M}_BUILDID=$(printf 'c%.0s' $(seq 40))/" "$B/manifest"
