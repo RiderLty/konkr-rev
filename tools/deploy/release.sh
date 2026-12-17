@@ -36,7 +36,7 @@ done
 [ -n "$RID" ] || die "没找到 $TAG 的 CI 运行"
 if ! gh run watch "$RID" -R "$REPO" --exit-status --interval 10 > /dev/null; then
   gh run view "$RID" -R "$REPO" --log-failed | tail -40 >&2
-  die "CI 失败（https://github.com/$REPO/actions/runs/$RID）。Release 未生成；标签 $TAG 保留作记录"
+  die "CI 失败（https://github.com/$REPO/actions/runs/${RID}）。Release 未生成；标签 $TAG 保留作记录"
 fi
 
 OUT=build/releases/$TAG; mkdir -p "$OUT"

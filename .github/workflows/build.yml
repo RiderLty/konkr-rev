@@ -35,6 +35,7 @@ jobs:
           shellcheck -s sh -e SC1090,SC1091,SC2034,SC2154,SC3043 \
             tools/deploy/konkr.sh kmods/*/hooks.sh features/*/*.sh
           shellcheck -e SC1091,SC2034 tools/deploy/deploy.sh tools/deploy/release.sh tests/*.sh
+          tests/lint_shell.sh
 
       - name: 测试：设备端 konkr.sh（mksh = Android 的 /system/bin/sh）
         run: tests/test_konkr_sh.sh mksh

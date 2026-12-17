@@ -17,9 +17,9 @@ expect() {
   local desc=$1 want=$2; shift 2; rm -f "$T/x.ko"
   $KB "$@" --out "$T/x.ko" > "$T/out" 2>&1; local rc=$?
   if [ "$want" = ok ]; then
-    if [ $rc = 0 ] && [ -f "$T/x.ko" ]; then ok "$desc"; else bad "$desc（应成功）"; fi
+    if [ $rc = 0 ] && [ -f "$T/x.ko" ]; then ok "$desc"; else bad "${desc}（应成功）"; fi
   elif [ $rc != 0 ] && [ ! -f "$T/x.ko" ] && grep -qE "${want#fail:}" "$T/out"; then ok "$desc"
-  else bad "$desc（应因「${want#fail:}」被拒绝且不写文件）"; fi
+  else bad "${desc}（应因「${want#fail:}」被拒绝且不写文件）"; fi
 }
 mkpatch() {   # mkpatch <模块目录> <关注点/版本> <START> <END> <一条汇编> [STANDALONE_SHA256]
   mkdir -p "$1/$2"

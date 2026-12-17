@@ -5,6 +5,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1
 rc=0
+tests/lint_shell.sh || rc=1
 shells=${KONKR_TEST_SHELLS:-}
 if [ -z "$shells" ]; then for s in mksh dash; do command -v $s >/dev/null && shells="$shells $s"; done; fi
 [ -n "$shells" ] || shells="sh"

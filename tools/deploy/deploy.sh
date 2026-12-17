@@ -112,11 +112,11 @@ if [[ "$TARGET" == *@* ]]; then
   if [ ! -f "$REL/konkr-$PROF.tar.gz" ] || [ ! -f "$REL/SHA256SUMS" ]; then
     say "下载 Release $TAG 的 konkr-$PROF.tar.gz …"
     gh release download "$TAG" -R "$GH_REPO" -D "$REL" --clobber -p "konkr-$PROF.tar.gz" -p SHA256SUMS \
-      || die "下载失败（Release $TAG 里没有 profile $PROF？）"
+      || die "下载失败（Release $TAG 里没有 profile ${PROF}？）"
   fi
   ( cd "$REL" && grep " konkr-$PROF.tar.gz\$" SHA256SUMS | sha256sum -c --quiet - ) \
     || die "konkr-$PROF.tar.gz 与 Release $TAG 的 SHA256SUMS 不符"
-  say "Release $TAG：konkr-$PROF.tar.gz sha256 已与 Release 的 SHA256SUMS 核对一致"
+  say "Release ${TAG}：konkr-$PROF.tar.gz sha256 已与 Release 的 SHA256SUMS 核对一致"
   TARGET="$REL/konkr-$PROF.tar.gz"
 fi
 if [ -f "$TARGET" ] && [[ "$TARGET" == *.tar.gz ]]; then
@@ -127,7 +127,7 @@ if [ -f "$TARGET" ] && [[ "$TARGET" == *.tar.gz ]]; then
   say "使用现成 bundle: ${TARGET}（tar sha256 $(sha_local "$TARGET")）"
 else
   [ -f "$KONKR_ROOT/profiles/$TARGET.conf" ] || die "找不到 profile: profiles/$TARGET.conf"
-  say "从源码构建 profile $TARGET（开发调试用；正式部署请用 $TARGET@latest）…"
+  say "从源码构建 profile ${TARGET}（开发调试用；正式部署请用 $TARGET@latest）…"
   python3 -I "$KONKR_ROOT/tools/deploy/build_bundle.py" "$TARGET" --out-dir "$TMP/konkr" --tar-dir "$TMP" \
     || die "构建失败（设备未受影响）"
   BUNDLE="$TMP/konkr"
