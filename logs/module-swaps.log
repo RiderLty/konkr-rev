@@ -94,3 +94,9 @@ KONKR_RESULT=OK
 · tc_mcu_joystick 已是目标版本 [ghostfix=v3.1] build-id 5b419631c870，跳过（未触碰模块）
 === 结束：OK，用时 1s
 KONKR_RESULT=OK
+
+=== 2026-12-17 10:27:02 deploy.sh apply   device=adb  target=daily
+=== apply  profile=daily  bundle git=c30c01f8f727 构建于 2026-12-17 10:25:14
+· tc_mcu_joystick 已是目标版本 [ghostfix=v3.1] build-id 5b419631c870，跳过（未触碰模块）
+=== 结束：OK，用时 1s
+KONKR_RESULT=OK

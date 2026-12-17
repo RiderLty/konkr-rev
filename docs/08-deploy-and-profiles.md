@@ -173,8 +173,9 @@ adb 中途断开（换模块时会灭屏再亮屏，WiFi 偶尔会掉）：deplo
 3. **CI**（`.github/workflows/build.yml`，Ubuntu + 上游 LLVM，和本机 Apple clang 是两套独立工具链）：shellcheck → 构建全部 profile（复现校验 + 仿真回测）→ 再构建一次逐字节比对 → 上传 artifact。推 `v*` 标签时把 `konkr-<profile>.tar.gz` 和 `SHA256SUMS` 发布到 GitHub Release
 
 ```bash
-git tag v2026.12.17 && git push origin v2026.12.17     # 触发发布
-gh release download v2026.12.17 -p 'konkr-daily.tar.gz'
+# 标签统一用 v + 时间戳（用户约定，2026-12-17）：v<YYYYMMDD>-<HHMMSS>
+T=v$(date +%Y%m%d-%H%M%S); git tag "$T" && git push origin "$T"     # 触发发布
+gh release download "$T" -p 'konkr-daily.tar.gz'      # 或者：gh release download -p 'konkr-daily.tar.gz'（取最新一个）
 tools/deploy/deploy.sh konkr-daily.tar.gz
 ```
 

@@ -42,6 +42,7 @@
 
 - 本机临时目录 `~/projects/tmp/aya-diag/` 是第一次排查时的原始现场，内容已经全部归档到这里，**新工作不要再往那里写**。
 - `.device` 文件（当前 ADB 地址）不要提交。
+- **Release**：用户已授权 Agent 随时发布，不用再问。标签用 `v<YYYYMMDD>-<HHMMSS>`（`v` + 时间戳；CI 只认 `v*`）。只在 main 上 CI 通过的、干净（非 dirty）的 commit 上打标签；改了补丁、脚本或 profile 并且真机验证过以后就可以发。
 
 ## 3. 标准工作流
 
