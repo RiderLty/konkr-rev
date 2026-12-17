@@ -17,6 +17,7 @@
 | 免 root 执行 root 命令 | ✅ 厂商后门 `/product/bin/xsu '<cmd>'`（uid=0） | [docs/01](docs/01-access-adb-root.md) |
 | 手柄全链路（MCU→SPI→驱动→evdev→Android→DroidDeck/Steam） | ✅ 已梳理 | [docs/02](docs/02-controller-pipeline.md) |
 | `tc_mcu_joystick.ko` 逆向 | ✅ 关键函数/地址/缓冲布局已标注 | [docs/04](docs/04-tc_mcu_joystick-reverse.md) |
+| 虚拟 DS5 手柄 + 机身六轴（Moonlight 陀螺仪） | 📝 调研完成、暂缓：IMU 链路、UHID/hid-playstation、不创建原手柄的三条路线 | [docs/09](docs/09-ds5-and-raw-mcu-data.md) |
 | 手柄回报率 250Hz → 1000Hz | 📝 已分析未实施（改 1 条指令即可试） | [docs/06](docs/06-report-rate.md) |
 | 开机自动加载补丁驱动 | ⏳ 未做（重启后手动 `deploy.sh daily@latest`，或在设备上 `sh /data/local/tmp/konkr/konkr.sh apply`） | [docs/07](docs/07-ideas-and-todo.md) |
 
@@ -36,6 +37,7 @@ konkr-rev/
 │   ├── 06-report-rate.md               回报率分析与 1000Hz 方案
 │   ├── 07-ideas-and-todo.md            待办与后续方向
 │   ├── 08-deploy-and-profiles.md       部署体系：两个组合点、bundle、konkr.sh、CI/Release、验证记录
+│   ├── 09-ds5-and-raw-mcu-data.md      虚拟 DS5 / 直接取 MCU 数据调研（暂缓）
 │   ├── references.md                   外部资料链接
 │   └── journal/                        按日期的工作日志与原始对话整理
 ├── tools/

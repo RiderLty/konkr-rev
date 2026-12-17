@@ -8,6 +8,8 @@
   - 任何方案都必须保留"insmod 失败就加载原厂模块"的回退，而且要在亮屏后再做模式恢复。
 - [ ] v3.1 剩余风险：两根摇杆同向推满并保持时可能连续丢帧。可选改进：用向量长度判断（\|L\|、\|R\| 都 ≤ 32767 + 容差时放行），或者扩大补丁区（例如同时利用 0x1614 `brk` 等不可达位置，需要检查重定位）。
 - [ ] 回报率 1000Hz 实验（docs/06），用户目前暂缓。
+- [ ] 虚拟 DS5 + 机身陀螺仪（给 Moonlight 串流用）：调研完成，暂缓，见 docs/09。
+- [ ] 息屏不注销手柄（keepdev）：进行中，见 `kmods/tc_mcu_joystick/keepdev/`。
 - [ ] 统计亮屏后头几秒的 `Head check failed`/`data invalid` 密度，看错位是否集中在 MCU 刚上电之后（docs/04「息屏/亮屏」）。
 - [ ] 弄清楚 SPI 错位的真正来源：DT 节点 5MHz 和控制器 50MHz 的关系、`mcu_delay` 与 MCU 固件响应时序、ROCKNIX 的"异步震动写入与轮询并发访问 SPI"假说（看 `ff_report_work` 是否和 `poll_work` 共用 `spi_lock`）。
 - [ ] 研究 `mcu_key_val`/`mcu_stick_val`/`mcu_trigger_val` 的 store 函数：可能可以注入按键（自动化测试用）。
